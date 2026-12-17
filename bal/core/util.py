@@ -39,6 +39,18 @@ _logger = get_logger(__name__)
 LOCKTIME_THRESHOLD = 500000000
 
 
+def wallet_tx(wallet, txid):
+    """The transaction *txid* of the wallet's history, or None (#235).
+
+    Electrum 4.9.0 removed ``wallet.adb.get_transaction`` (upstream
+    314094240). Its replacement, ``wallet.adb.db.get_transaction``, is in
+    Electrum 4.8.x too, so this one line works on every supported version.
+    The old function also set the height of each input's parent coin: the
+    plugin never reads it (only outputs, inputs, txid and "is it there").
+    """
+    return wallet.adb.db.get_transaction(txid)
+
+
 def copy_structure(value, _path="copy"):
     """Return a JSON-serializable deep copy of *value*.
 

@@ -87,7 +87,7 @@ def _input_value(s, txin):
     parent = txin.prevout.txid.hex()
     if parent in s.bw.willitems:
         return s.bw.willitems[parent].tx.outputs()[txin.prevout.out_idx].value
-    return s.wallet.adb.get_transaction(parent).outputs()[txin.prevout.out_idx].value
+    return s.wallet.adb.db.get_transaction(parent).outputs()[txin.prevout.out_idx].value
 
 
 def _rows(dlg):

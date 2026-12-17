@@ -54,6 +54,7 @@ from ...core.input_rules import (
 from ...core.messages import heir_label, low_fee_warning, months_text
 from ...core.reminders import build_ics_reminders, write_temp_ics
 from ...core.summary import deselected_text, excluded_holders_html
+from ...core.util import wallet_tx
 from ...engine import context as engine_context
 from .calendar import BalCalendar, BalCalendarButton
 from .common import (
@@ -2332,7 +2333,7 @@ def _spent_tx(txin, will, wallet):
     if txid in will:
         return will[txid].tx
     if wallet is not None:
-        return wallet.adb.get_transaction(txid)
+        return wallet_tx(wallet, txid)
     return None
 
 

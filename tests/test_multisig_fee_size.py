@@ -62,7 +62,7 @@ def _fee(items, wallet, tx):
     spent = 0
     for txin in tx.inputs():
         parent = txin.prevout.txid.hex()
-        source = items[parent].tx if parent in items else wallet.adb.get_transaction(parent)
+        source = items[parent].tx if parent in items else wallet.adb.db.get_transaction(parent)
         spent += source.outputs()[txin.prevout.out_idx].value
     return spent - sum(o.value for o in tx.outputs())
 

@@ -15041,3 +15041,58 @@ them, and the texts on the window background, change.
 - Not done: the scenario harness and the owner ZIP test (look only).
 
 **Outcome:** DONE
+
+## 235. Works on Electrum 4.9.0
+
+**Date:** 2026-12-17
+
+**Goal (owner request, 2026-12-17):** make the plugin work on Electrum 4.9.0 (released
+2026-12-15) and keep it working on 4.8.3. A check of every Electrum name the plugin uses
+(imports, attributes, keyword arguments) found only two that 4.9.0 removed:
+`AddressSynchronizer.get_transaction` and `Transaction.verify_sig_for_txin`. On 4.9.0 the
+first broke reading the wallet's transactions (delivery progress, heirs, will versions, the
+invalidation view) and the second made every signature look invalid.
+
+**What changed:**
+
+- `bal/core/util.py`: `wallet_tx(wallet, txid)` reads a transaction of the wallet's history
+  through `wallet.adb.db.get_transaction`, which exists on 4.8.x and 4.9.0. Used by
+  `bal/core/delivery_progress.py`, `bal/core/heirs.py`, `bal/core/will_versions.py`,
+  `bal/gui/qt/lists.py` (`show_invalidation`) and `bal/gui/qt/widgets.py`.
+- `bal/engine/signatures.py`: `_ecdsa_ok()` checks an input's ECDSA signature itself (the
+  sighash preimage hashed with `sha256d`, verified with `electrum_ecc`), instead of
+  Electrum's removed `verify_sig_for_txin`. Only `SIGHASH_ALL` counts, as before; a taproot
+  input raises and so counts as not valid.
+- Tests:
+  - New `tests/test_signature_check.py`: a good signature is valid; another key, changed
+    outputs, `SIGHASH_NONE` and garbage are not. With the old code on 4.9.0 the first test
+    fails.
+  - New `tests/test_wallet_tx.py`: on a real offline testnet wallet a transaction of the
+    history is found with its outputs, an unknown one is `None`.
+  - New `tests/test_history_no_notification_real.py`: on a real wallet the plugin's copy of
+    the will is stored without Electrum's `adb_added_tx` event (#90), while the default add
+    raises it (control).
+  - `tests/test_history_no_notification.py`: the `is_new` check looks behind Electrum 4.9.0's
+    `@profiler` wrapper, which hides the real signature.
+  - The fakes of `test_core_will_versions.py`, `test_local_copies_history.py`,
+    `test_miner_fee.py`, `test_multisig_fee_size.py` and
+    `test_multiverse_after_delivery_1.py` follow the new `adb.db.get_transaction` path.
+
+**Verified:**
+
+- `ruff check bal/ tests/`: clean.
+- Whole suite: Electrum 4.8.3 3382 passed (1 h 29 min); Electrum 4.9.0 3381 passed, 1 failed
+  (1 h 31 min), the `is_new` signature check, then fixed as above. The new and changed tests:
+  9 passed on both versions.
+- Test ZIP `ancora_0.8.1-TEST-235-electrum-490.zip` loads through `zipimport` on 4.8.3 and
+  4.9.0.
+- Scenario harness (a copy with stubs for the newer Qt dialogs, outside the repository):
+  38 of 39 scenarios as expected on 4.9.0 and on 4.8.3, identical verdicts; B3 is flagged by
+  the old oracle, which still expects the later date after Cancel (the earlier date in force
+  is the #134 behaviour), the same with the code before this step. Scenarios with two coins:
+  6 runs each, 30/30 on both versions.
+- Real Electrum 4.9.0 offscreen: 15 main screens and 36 windows, no errors.
+- `show_invalidation` on a real invalidation: Electrum's transaction window receives the
+  invalidation transaction on 4.9.0 and 4.8.3.
+
+**Outcome:** DONE

@@ -61,7 +61,7 @@ from electrum.util import (
     write_json_file,
 )
 
-from .util import Util, copy_structure
+from .util import Util, copy_structure, wallet_tx
 from .willexecutors import Willexecutors
 
 if TYPE_CHECKING:
@@ -341,7 +341,7 @@ def invalidate_inheritance_transactions(wallet):
     for k, v in wallet.get_all_labels().items():
         tx = None
         if TRANSACTION_LABEL == v:
-            tx = wallet.adb.get_transaction(k)
+            tx = wallet_tx(wallet, k)
         if tx:
             dtxs[tx.txid()] = tx
             get_utxos_from_inputs(tx.inputs(), tx, utxos)

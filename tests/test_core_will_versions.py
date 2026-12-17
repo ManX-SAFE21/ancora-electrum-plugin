@@ -410,7 +410,9 @@ class FakeWallet:
         self.heights = heights or {}
         self.synced = synced
         self.broken = broken
+        # #235: the plugin reads adb.db.get_transaction (Electrum 4.9.0)
         self.adb = self
+        self.db = self
 
     def is_up_to_date(self):
         return self.synced
