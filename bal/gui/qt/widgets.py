@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 
 from electrum.transaction import PartialTransaction
-from PyQt6.QtGui import QFontMetrics
+from PyQt6.QtGui import QFont, QFontMetrics, QPixmap
 from PyQt6.QtWidgets import QPlainTextEdit
 
 from ...core import datetext, delivery
@@ -2608,6 +2608,100 @@ def what_changes_box(rows, title=None, footer=None):
     if footer is not None:
         column.addWidget(footer, 0, Qt.AlignmentFlag.AlignRight)
     return box
+
+
+class CompatBanner(QFrame):
+    """The box above everything in the Will tab about Electrum itself (#237).
+
+    ``"stopped"``: red, "Plugin stopped" (this Electrum lacks something the
+    plugin needs, :func:`bal.core.compat.missing`). A full colour background
+    with white text, larger than the summary box under it (owner,
+    2026-12-17: between the two sizes of the first preview), so it cannot be
+    missed. It cannot be closed: it goes away only with a compatible
+    Electrum. Explicit colours: the same on Electrum's dark theme.
+    """
+
+    # kind -> (background, border, sign drawn in the icon)
+    _STYLES = {
+        "stopped": ("#C62828", "#8E1B1B", "!"),
+    }
+
+    # Side of the round icon, in pixels (owner-approved preview: 36px).
+    ICON_SIZE = 36
+
+    def __init__(self, parent=None):
+        """An empty, hidden box; :meth:`show_state` fills it."""
+        super().__init__(parent)
+        self.kind = None
+        # The style sheet targets this object name only (see WillSummaryWidget).
+        self.setObjectName("balCompatBanner")
+        box = QHBoxLayout(self)
+        box.setContentsMargins(18, 12, 18, 12)
+        box.setSpacing(18)
+        self.icon = QLabel()
+        self.icon.setFixedSize(self.ICON_SIZE, self.ICON_SIZE)
+        # Transparent labels: Electrum's dark theme paints every QLabel with
+        # its own dark background, which showed as black boxes on the red.
+        self.icon.setStyleSheet("background:transparent;")
+        box.addWidget(self.icon, 0, Qt.AlignmentFlag.AlignVCenter)
+        column = QVBoxLayout()
+        column.setSpacing(6)
+        self.big = QLabel()
+        self.big.setWordWrap(True)
+        self.big.setStyleSheet(
+            "color:#ffffff; background:transparent; font-size:20px; "
+            "font-weight:bold;")
+        column.addWidget(self.big)
+        self.small = QLabel()
+        self.small.setWordWrap(True)
+        self.small.setStyleSheet(
+            "color:#ffffff; background:transparent; font-size:13px;")
+        column.addWidget(self.small)
+        box.addLayout(column, 1)
+        self.setVisible(False)
+
+    def show_state(self, kind, big="", small=""):
+        """Show the box of *kind* with its texts; ``None`` hides it."""
+        self.kind = kind
+        if kind is None:
+            self.setVisible(False)
+            return
+        background, border, icon = self._STYLES[kind]
+        self.setStyleSheet(
+            "QFrame#balCompatBanner {{ background:{}; border:2px solid {}; "
+            "border-radius:6px; }}".format(background, border))
+        self.icon.setPixmap(self._icon_pixmap(icon, background))
+        self.big.setText(big)
+        self.small.setText(small)
+        self.small.setVisible(bool(small))
+        self.setVisible(True)
+
+    @classmethod
+    def _icon_pixmap(cls, sign, colour):
+        """A white disc with *sign* in *colour* in the middle.
+
+        Drawn, not an emoji: the first photos (#237) showed the "⛔" emoji
+        as an empty square where the system font has no emoji. A plain
+        "!" exists in every font.
+        """
+        size = cls.ICON_SIZE
+        pixmap = QPixmap(size, size)
+        pixmap.fill(QColor(0, 0, 0, 0))
+        painter = QPainter(pixmap)
+        try:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QColor("#ffffff"))
+            painter.drawEllipse(0, 0, size, size)
+            font = QFont()
+            font.setBold(True)
+            font.setPixelSize(int(size * 0.7))
+            painter.setFont(font)
+            painter.setPen(QColor(colour))
+            painter.drawText(pixmap.rect(), Qt.AlignmentFlag.AlignCenter, sign)
+        finally:
+            painter.end()
+        return pixmap
 
 
 class WillSummaryWidget(QFrame):

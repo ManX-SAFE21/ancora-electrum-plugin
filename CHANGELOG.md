@@ -15096,3 +15096,65 @@ invalidation view) and the second made every signature look invalid.
   invalidation transaction on 4.9.0 and 4.8.3.
 
 **Outcome:** DONE
+
+## 237. Plugin stopped on an incompatible Electrum
+
+**Date:** 2026-12-17
+
+**Goal (owner request, 2026-12-17):** never again a plugin that keeps working, silently
+wrong, on an Electrum that changed under it. The end-to-end test of #235 showed that
+release 0.8.1 on Electrum 4.9.0 still ran: after delivery 1 of a Multiverso the Check built
+and sent 12 conflicting copies, good signatures looked invalid, a second signer could not
+sign. At start the plugin now checks that every Electrum name it uses is there; if one is
+missing it stops everything that builds, signs or sends, and says so in a large red box.
+
+**What changed:**
+
+- New `bal/core/compat.py`: `missing()` checks once (cached) every Electrum module,
+  class, function, attribute and keyword argument the plugin uses (about 90 entries,
+  including the name-mangled `TxInput` fields and the functions behind Electrum's
+  `@profiler` wrapper). It never raises: an internal error counts as "missing". The texts
+  `STOPPED` and `STOPPED_DETAIL`.
+- `bal/core/delivery.py`: new hold `ElectrumIncompatible` (code `electrum_incompatible`).
+- `bal/engine/context.py`: `check_holds()`, the gate of Check, Prepare, wallet close, auto
+  rebuild, CLI and the Sign/Broadcast/Invalidate commands, raises it first.
+- `bal/engine/check.py`: the Check stops at the first step with the note
+  `electrum_incompatible`; nothing is built, signed or sent.
+- `bal/engine/offline_sign.py` (`sign_file`) and `bal/engine/merge.py` (`merge_will`):
+  refuse before touching anything.
+- GUI: `bal/gui/qt/widgets.py` new `CompatBanner`, a red box above everything in the Will
+  tab (white text 20px / 13px, a drawn white round icon with "!", transparent labels for
+  the dark theme; it cannot be closed); `bal/gui/qt/window.py` shows it and refuses the
+  menu commands and Prepare with the same text; `bal/gui/qt/flow_adapter.py` and
+  `bal/gui/qt/dialogs.py` write the note and stop the Check window with Close.
+- CLI (`bal/cli/controller.py`): the hold message lists the missing Electrum names.
+- Translations: Italian and Spanish for the two texts (the CLI stays English).
+- Tests:
+  - New `tests/test_compat.py` (15): nothing missing on the real Electrum; removed
+    names, removed keyword arguments and internal errors are reported.
+  - New `tests/test_plugin_stopped.py` (22): with `missing()` patched, a real Check with
+    and without password and three fake will-executors builds, pushes and asks nothing
+    (control: three built and pushed); menu commands, `sign_file`, `merge_will`, the CLI
+    and the red box.
+  - `tests/test_gui_flow_adapter.py`: the new note has its row.
+  - `tests/test_will_summary.py`: the red box at the top of the Will tab moves the other
+    rows down by one.
+
+**Verified:**
+
+- `ruff check bal/ tests/`: clean.
+- `missing()` on real Electrum 4.8.3 and 4.9.0: nothing missing; with two removed names
+  and an unknown keyword argument it reports exactly those.
+- Whole suite, Electrum 4.8.3: 3419 passed, 3 failed (2 h 01 min); Electrum 4.9.0: the same
+  (1 h 57 min). The 3 were the two tests above, which did not know the new note and the
+  new box; after the update the affected tests (the two files, the new tests and the
+  translation tests) pass: 121 on 4.8.3 and on 4.9.0.
+- A copy with the hold removed: 11 of the 22 tests of `test_plugin_stopped.py` fail, so
+  they catch it.
+- Test ZIP `ancora_0.8.1-TEST-237-plugin-fermo.zip` loads through `zipimport` on 4.8.3 and
+  4.9.0.
+- Real Electrum 4.9.0 offscreen (a copy with `missing()` forced, outside the repository):
+  the red box in Italian in the light and dark theme, the Check window stops with
+  "nothing changed", no errors in the logs; with the real `missing()` no box.
+
+**Outcome:** DONE

@@ -30,6 +30,7 @@ from ..core.delivery import (
     DeliveryChoicePending,
     DeliveryRestCancelled,
     DeliverySettingsUnavailable,
+    ElectrumIncompatible,
 )
 from ..core.heirs import WillExecutorFeeTooHighException
 from ..core.messages import amounts_message, past_date_message
@@ -66,6 +67,7 @@ VARIABLES_NOTES = (
     "executor_fee_too_high",
     "delivery_settings_unavailable",
     "delivery_rest_cancelled",
+    "electrum_incompatible",
 )
 
 
@@ -192,6 +194,13 @@ def check_variables(host, run, ui):
     ui.step(Step.VARIABLES, "run")
     try:
         host.init_class_variables()
+    except ElectrumIncompatible:
+        # #237: this Electrum lacks something the plugin needs: nothing is
+        # built, signed or sent (the plugin went on silently wrong on
+        # Electrum 4.9.0 before #235).
+        ui.step(Step.VARIABLES, "stopped")
+        ui.note("electrum_incompatible")
+        return Phase1Result("electrum_incompatible")
     except DeliveryChoicePending:
         # #123: an older setting asked for a later date than the will
         # prepared and not yet signed. Nothing is built or signed until the

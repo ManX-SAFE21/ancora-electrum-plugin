@@ -43,7 +43,7 @@ No Qt, no ``bal.cli`` (``bal/engine`` rules, see ``bal/engine/__init__``).
 
 from electrum.logging import get_logger
 
-from ..core import trace
+from ..core import compat, trace
 from ..core.checkalive import resolve_date_to_check
 from ..core.util import Util
 from ..core.will import Will
@@ -187,9 +187,15 @@ def merge_will(host, imported):
     copies, then the outcome.
 
     #210: raises :class:`MergeRefusedError` before touching anything when the file
-    has a problem (:func:`bal.engine.offline_sign.merge_problems`).
+    has a problem (:func:`bal.engine.offline_sign.merge_problems`). #237: also
+    on an Electrum that lacks something the plugin needs.
     """
     trace.command("bal_will_import_merge", _("{} copies").format(_count(imported)))
+    if compat.missing():
+        # #237: "Plugin stopped": the merge does not pass through
+        # check_holds, and it saves the will.
+        trace.add(trace.ERROR, _(compat.STOPPED))
+        raise MergeRefusedError(_(compat.STOPPED))
     # Here, not at the top: offline_sign imports sign, which imports this module.
     from . import offline_sign
 
