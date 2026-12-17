@@ -29,7 +29,7 @@ texts are marked here and shared with the window (``bal.gui.qt.window``),
 which shows them too.
 """
 
-from ...core import datetext
+from ...core import compat, datetext
 from ...core.messages import check_alive_message
 from ...engine.ui import Step
 from ...i18n import N_, _
@@ -60,6 +60,8 @@ REST_CANCELLED = N_(
     "deliveries\" (Tools in the Will tab, ADVANCED mode), then choose a new "
     "date and press 'Check your will'."
 )
+#: #237: "Plugin stopped" (``bal.core.compat.STOPPED``).
+ELECTRUM_INCOMPATIBLE = compat.STOPPED
 
 
 class DialogFlowUI:
@@ -188,6 +190,9 @@ class DialogFlowUI:
         elif code == "delivery_rest_cancelled":
             # #201: a state the owner chose, not an error: the amber sign.
             d.msg_edit_row(d.msg_alert(_(REST_CANCELLED).format(data["executed"])))
+        elif code == "electrum_incompatible":
+            # #237: nothing was built, signed or sent: a red row.
+            d.msg_edit_row(d.msg_error(_(ELECTRUM_INCOMPATIBLE)))
         else:
             raise ValueError(f"unknown note {code!r}")
 

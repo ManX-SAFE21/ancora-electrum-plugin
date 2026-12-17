@@ -2967,7 +2967,8 @@ class BalBuildWillDialog(BalDialog):
             return
 
         if self.have_to_sign in ("delivery_settings_unavailable",
-                                 "delivery_rest_cancelled"):
+                                 "delivery_rest_cancelled",
+                                 "electrum_incompatible"):
             # #123, fail closed: the error is on its own red row; nothing was
             # built, signed, sent or invalidated. #201: the rest of a will in
             # several deliveries was cancelled: the same stop, the note says

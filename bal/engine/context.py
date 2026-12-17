@@ -40,7 +40,7 @@ from datetime import datetime, timedelta, timezone
 from electrum.logging import get_logger
 from electrum.util import MyEncoder
 
-from ..core import checkalive, delivery, delivery_progress, trace, will_state
+from ..core import checkalive, compat, delivery, delivery_progress, trace, will_state
 from ..core.heirs import Heirs
 from ..core.messages import will_change_message
 from ..core.summary import excluded_holders as _excluded_holders
@@ -677,7 +677,14 @@ def check_holds(host):
     invalidated while one applies. Read with safe defaults: a host without
     these attributes or keys (the fake hosts of the tests, a plain dict) is
     never held.
+
+    #237: first of all ``ElectrumIncompatible`` when this Electrum lacks
+    something the plugin needs (:func:`bal.core.compat.missing`): it does
+    not depend on the wallet, and nothing else can be trusted then.
     """
+    lost = compat.missing()
+    if lost:
+        raise delivery.ElectrumIncompatible(lost)
     delivery.check_holds(
         getattr(host, "will_settings", None),
         getattr(host, "settings_unavailable", False),

@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from ...core import datetext, delivery, heir_notes
+from ...core import compat, datetext, delivery, heir_notes
 from ...core.brand import NAME
 from ...core.checkalive import (
     CheckAliveAfterDeliveryError,
@@ -167,7 +167,12 @@ from .dialogs import (
     decode_will_payload,
 )
 from .explainer import show_explainer
-from .flow_adapter import CHOOSE_DATE_FIRST, REST_CANCELLED, SETTINGS_UNAVAILABLE
+from .flow_adapter import (
+    CHOOSE_DATE_FIRST,
+    ELECTRUM_INCOMPATIBLE,
+    REST_CANCELLED,
+    SETTINGS_UNAVAILABLE,
+)
 from .future_view import FutureView, WillViewSwitch, make_future_area
 from .graph_view import GraphPanel
 from .lists import HeirListWidget, PreviewList
@@ -175,6 +180,7 @@ from .offline_sign import check_html, open_sign_offline
 from .trace_window import show_trace
 from .widgets import (
     MESSAGE_WARNING_STYLE,
+    CompatBanner,
     LockTimeWidget,
     MessageEdit,
     PercAmountEdit,
@@ -251,7 +257,8 @@ def _stopped_by_hold(window):
     """True (and the owner is told) when a hold of the delivery settings
     stops a Sign / Broadcast / Invalidate command (rule I6).
 
-    The settings could not be prepared: the error. The rest of a will in
+    #237: this Electrum lacks something the plugin needs: "Plugin
+    stopped". The settings could not be prepared: the error. The rest of a will in
     several deliveries was cancelled (#201): what happened and how to go
     on. The "which date?" question waits: press the Check button first.
     """
@@ -259,7 +266,9 @@ def _stopped_by_hold(window):
     if hold is None:
         return False
     _logger.info(f"command refused: delivery hold ({hold.code})")
-    if isinstance(hold, delivery.DeliverySettingsUnavailable):
+    if isinstance(hold, delivery.ElectrumIncompatible):
+        window.show_error(_(ELECTRUM_INCOMPATIBLE))
+    elif isinstance(hold, delivery.DeliverySettingsUnavailable):
         window.show_error(_(SETTINGS_UNAVAILABLE))
     elif isinstance(hold, delivery.DeliveryRestCancelled):
         window.show_message(rest_cancelled_text(hold))
@@ -1072,8 +1081,30 @@ class BalWindow:
             self.future_area, self.future_view, graph_widget=self.graph_panel,
         )
         layout.insertWidget(index, self.will_view_switch)
+        # #237: above everything (the toolbar too), the "Plugin stopped" box.
+        self.compat_banner = CompatBanner()
+        layout.insertWidget(0, self.compat_banner)
+        self.update_compat_banner()
         self.update_will_summary()
         return tab
+
+    def update_compat_banner(self):
+        """Show or hide the Will tab's box about Electrum itself (#237).
+
+        Red "Plugin stopped" when this Electrum lacks something the plugin
+        needs (:func:`bal.core.compat.missing`, computed once). Never raises.
+        """
+        banner = getattr(self, "compat_banner", None)
+        if banner is None:
+            return
+        try:
+            if compat.missing():
+                banner.show_state("stopped", _(compat.STOPPED),
+                                  _(compat.STOPPED_DETAIL))
+            else:
+                banner.show_state(None)
+        except Exception as e:
+            _logger.warning(f"compat banner not updated: {e!r}")
 
     def update_will_summary(self):
         """Refresh the will summary box of the Will tab (CHANGELOG #84a).
@@ -2466,6 +2497,10 @@ class BalWindow:
                     self.window.wallet.dust_threshold(),
                     max_fee=self.bal_plugin.MAX_WILLEXECUTOR_FEE.get(),
                 )
+            except delivery.ElectrumIncompatible:
+                # #237: "Plugin stopped": nothing is prepared.
+                self.show_error(_(ELECTRUM_INCOMPATIBLE))
+                return
             except delivery.DeliverySettingsUnavailable:
                 # #123, fail closed: nothing is prepared on display-only values.
                 self.show_error(_(SETTINGS_UNAVAILABLE))

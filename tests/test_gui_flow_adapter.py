@@ -35,6 +35,7 @@ from bal.engine.ui import CheckRun, Step
 from bal.gui.qt.dialogs import BalBuildWillDialog
 from bal.gui.qt.flow_adapter import (
     CHOOSE_DATE,
+    ELECTRUM_INCOMPATIBLE,
     REST_CANCELLED,
     SETTINGS_UNAVAILABLE,
     DialogFlowUI,
@@ -169,6 +170,9 @@ def _notes():
         "delivery_rest_cancelled": ({"executed": 2},
                                     ("alert", REST_CANCELLED.format(2)),
                                     "warnings"),
+        # #237: this Electrum lacks something the plugin needs: it stops.
+        "electrum_incompatible": ({}, ("error", ELECTRUM_INCOMPATIBLE),
+                                  "problems"),
     }
 
 

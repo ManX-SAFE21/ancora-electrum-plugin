@@ -62,6 +62,7 @@ from typing import List, Optional
 from electrum.logging import get_logger
 from electrum.transaction import PartialTxOutput
 
+from ..core import compat
 from ..core import delivery as core_delivery
 from ..core.heirs import (
     HEIR_ADDRESS,
@@ -657,7 +658,17 @@ def sign_file(wallet, items, password, on_progress=None):
 
     #209: a file with a :func:`payment_problems` is not signed at all (the
     result's ``error`` says why), even if a window lets the call through.
+
+    #237: on an Electrum that lacks something the plugin needs
+    (:func:`bal.core.compat.missing`) nothing is signed: "Plugin stopped".
+    WHY here: the offline computer's signing does not pass through
+    ``check_holds`` (it has no will of its own), and on Electrum 4.9.0 the
+    plugin 0.8.1 judged good signatures false there.
     """
+    if compat.missing():
+        result = SignResult()
+        result.error = _(compat.STOPPED)
+        return result, signing_outcome(items)
     problems = payment_problems(wallet, items)
     if problems:
         result = SignResult()

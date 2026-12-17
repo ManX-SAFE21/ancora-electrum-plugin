@@ -257,13 +257,21 @@ _MOVED_SETTINGS = ("WILL_SETTINGS", "BAL_WILL_SETTINGS")
 def _delivery_hold_message(e, settings=None):
     """The command-line text of a hold of the delivery settings (#123).
 
-    ``e``: ``DeliveryChoicePending``, ``DeliverySettingsUnavailable`` or
-    ``DeliveryRestCancelled`` (#201).
+    ``e``: ``DeliveryChoicePending``, ``DeliverySettingsUnavailable``,
+    ``DeliveryRestCancelled`` (#201) or ``ElectrumIncompatible`` (#237, the
+    text names what this Electrum lacks).
     ``settings``: the wallet's settings, for the two dates of the "which
     date?" question (without them the text has no dates). Says that nothing
     was done and which command answers. English, like every command-line
     text.
     """
+    if isinstance(e, delivery.ElectrumIncompatible):
+        # #237: which names are missing, for the log and the diagnosis.
+        return _(
+            "Plugin stopped: this version of Electrum is not compatible with "
+            "Àncòra, so nothing was built, signed or sent. Update "
+            "Àncòra. Missing in Electrum: {}"
+        ).format(", ".join(e.missing))
     if isinstance(e, delivery.DeliverySettingsUnavailable):
         return _(
             "The delivery settings of this wallet could not be prepared: "

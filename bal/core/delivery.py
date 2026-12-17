@@ -259,6 +259,29 @@ class DeliveryRestCancelled(DeliveryHold):  # noqa: N818 - named after the state
         super().__init__(message or self.default_message.format(executed))
 
 
+class ElectrumIncompatible(DeliveryHold):  # noqa: N818 - named after the state, not an error
+    """This Electrum lacks something the plugin needs: "Plugin stopped" (#237).
+
+    :attr:`missing`: the Electrum names that are missing
+    (:func:`bal.core.compat.missing`). Electrum 4.9.0 showed why this is a
+    hold and not a warning (#235): with two functions gone the plugin went
+    on silently and wrong, up to sending conflicting copies. While it
+    applies nothing is built, signed, sent or invalidated; looking at the
+    heirs, the will and its history stays possible.
+    """
+
+    code = "electrum_incompatible"
+    default_message = (
+        "Plugin stopped: this version of Electrum is not compatible with "
+        "Àncòra. Update Àncòra: nothing is signed or sent."
+    )
+
+    def __init__(self, missing=(), message=None):
+        """``missing``: the Electrum names this Electrum lacks."""
+        self.missing = tuple(missing)
+        super().__init__(message)
+
+
 def check_holds(settings, unavailable=False):
     """Raise the hold that applies, else do nothing.
 
