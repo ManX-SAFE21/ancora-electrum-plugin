@@ -30,6 +30,7 @@ No Qt, nothing stored.
 from electrum.address_synchronizer import TX_HEIGHT_FUTURE, TX_HEIGHT_LOCAL
 
 from . import delivery
+from .util import wallet_tx
 
 #: The reserved name prefix of the will-executor fee outputs (not a person).
 _EXECUTOR_HEIR = 'w!ll3x3c"'
@@ -43,7 +44,7 @@ def _on_chain(wallet, txid):
     the chain: Electrum keeps it as LOCAL.
     """
     try:
-        if wallet.adb.get_transaction(txid) is None:
+        if wallet_tx(wallet, txid) is None:
             return False
         height = wallet.adb.get_tx_height(txid).height()
     except Exception:
@@ -192,7 +193,7 @@ def _live_items(willitems, wallet):
                         break
                     continue
                 try:
-                    if wallet.adb.get_transaction(parent) is None:
+                    if wallet_tx(wallet, parent) is None:
                         result = False  # a coin the wallet does not know
                         break
                     spender = wallet.adb.get_spender(outpoint)

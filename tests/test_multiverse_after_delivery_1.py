@@ -399,7 +399,7 @@ def test_invalidate_with_delivery_1_in_the_mempool(make):
     s.clock.travel(1)
     assert engine_context.cancelled_rest(s.bw) == 1
     _mine_as_electrum(s, other)
-    assert s.wallet.adb.get_transaction(in_mempool) is None
+    assert s.wallet.adb.db.get_transaction(in_mempool) is None
     assert engine_context.cancelled_rest(s.bw) is None
 
 
@@ -426,7 +426,7 @@ def _orphan_copy(s):
     was purged): the owner's wallet of 2026-10-30, 1037 copies."""
     unknown = TxOutpoint(txid=bytes.fromhex("11" * 32), out_idx=0)
     wid = _add_copy(s, next(iter(s.bw.willitems)), unknown)
-    assert s.wallet.adb.get_transaction("11" * 32) is None
+    assert s.wallet.adb.db.get_transaction("11" * 32) is None
     return wid
 
 

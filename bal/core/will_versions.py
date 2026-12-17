@@ -99,7 +99,7 @@ from .heirs import (
     HEIR_REAL_AMOUNT,
     is_op_return_address,
 )
-from .util import LOCKTIME_THRESHOLD, Util
+from .util import LOCKTIME_THRESHOLD, Util, wallet_tx
 from .will import Will
 
 # The reserved name prefix of the will-executor pseudo-heirs (the fee
@@ -702,7 +702,7 @@ def _describe_spender(wallet, txid):
             label = None
         labelled = label in INVALIDATION_LABELS  # #232: also the old label
         if not labelled:
-            tx = wallet.adb.get_transaction(txid)
+            tx = wallet_tx(wallet, txid)
             outputs = tx.outputs() if tx is not None else []
             if not outputs or not all(
                 o.address and wallet.is_mine(o.address) for o in outputs

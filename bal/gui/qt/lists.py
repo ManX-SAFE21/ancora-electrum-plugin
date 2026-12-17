@@ -33,6 +33,7 @@ from ...core.heirs import message_names, message_text, shared_addresses
 from ...core.messages import protected_executor_message
 from ...core.report import executor_fee
 from ...core.summary import executor_states, is_excluded
+from ...core.util import wallet_tx
 from ...engine.verify import ever_sent
 from .calendar import BalCalendarButton
 from .common import (
@@ -918,7 +919,7 @@ class PreviewList(MyTreeView, MessageBoxMixin):
     def show_invalidation(self, txid):
         """Open the paid invalidation ``txid`` in Electrum's transaction window."""
         try:
-            tx = self.bal_window.wallet.adb.get_transaction(txid)
+            tx = wallet_tx(self.bal_window.wallet, txid)
         except Exception:
             tx = None
         if tx is not None:

@@ -55,9 +55,34 @@ def _wallet(adb, stored=None, with_cache=True):
     return wallet
 
 
+def _undecorated(func, name):
+    """The function called *name* behind Electrum's ``profiler`` wrapper (#235).
+
+    Electrum 4.9.0 wraps ``add_transaction`` in ``@profiler``: the wrapper
+    ``do_profile(*args, **kw_args)`` hides the real signature and sets no
+    ``__wrapped__``; the real function is the closure cell called *name*.
+    Without a wrapper (4.8.x) *func* itself is returned.
+    """
+    func = inspect.unwrap(func)
+    if func.__name__ == name:
+        return func
+    for cell in func.__closure__ or ():
+        inner = cell.cell_contents
+        if inspect.isfunction(inner):
+            found = _undecorated(inner, name)
+            if found.__name__ == name:
+                return found
+    return func
+
+
 def test_electrum_add_transaction_has_is_new():
-    """The parameter exists in the Electrum we run on (4.7.2 and 4.8.x)."""
-    assert "is_new" in inspect.signature(AddressSynchronizer.add_transaction).parameters
+    """The parameter exists in the Electrum we run on (4.8.x and 4.9.0).
+
+    The real behaviour on a real wallet is in
+    ``tests/test_history_no_notification_real.py``.
+    """
+    real = _undecorated(AddressSynchronizer.add_transaction, "add_transaction")
+    assert "is_new" in inspect.signature(real).parameters
 
 
 def test_new_copy_is_added_without_the_new_transaction_event():

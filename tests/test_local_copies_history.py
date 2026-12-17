@@ -78,7 +78,8 @@ def copies(s):
 
 def stored(s, txid):
     """The transaction stored in the wallet for ``txid``, or None."""
-    return s.wallet.adb.get_transaction(txid)
+    # #235: the plugin reads adb.db.get_transaction (Electrum 4.9.0)
+    return s.wallet.adb.db.get_transaction(txid)
 
 
 def heir_at_own_address(s):
