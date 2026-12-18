@@ -197,6 +197,23 @@ async def _settings_call_off_loop(plugin, method, *args):
 # --------------------------------------------------------------------------- #
 # Settings
 # --------------------------------------------------------------------------- #
+def _with_newer_warning(result):
+    """*result* with ``electrum_warning`` when Electrum is newer than tested.
+
+    #236: a field of its own, not a line before the answer, so programs
+    that read the JSON keep working (owner, 2026-12-17). Only on answers
+    that are already JSON objects. The CLI stays English. Imported here:
+    this module stays light (see the module docstring).
+    """
+    if not isinstance(result, dict):
+        return result
+    from ..core import compat
+
+    if compat.newer():
+        result = dict(result, electrum_warning=compat.newer_text_english())
+    return result
+
+
 @plugin_command("n", plugin_name)
 async def settings_list(self, plugin=None):
     """List all BAL plugin configuration options (key, name and value).
@@ -638,7 +655,7 @@ async def will_status(self, wallet=None, plugin=None):
 
     Returns a JSON object with a per-txid detail list and global status counts.
     """
-    return await _call_off_loop(plugin, wallet, "will_status")
+    return _with_newer_warning(await _call_off_loop(plugin, wallet, "will_status"))
 
 
 @plugin_command("nw", plugin_name)
@@ -650,7 +667,7 @@ async def will_check(self, wallet=None, plugin=None):
     is ``{"valid": false}`` with ``result`` ``delivery_choice_pending`` or
     ``delivery_settings_unavailable`` and a ``message`` saying what to do.
     """
-    return await _call_off_loop(plugin, wallet, "will_check")
+    return _with_newer_warning(await _call_off_loop(plugin, wallet, "will_check"))
 
 
 @plugin_command("nw", plugin_name)
@@ -663,7 +680,7 @@ async def will_prepare(self, wallet=None, plugin=None):
     hold nothing is done: ``result`` is ``delivery_choice_pending`` or
     ``delivery_settings_unavailable``, with a ``message``.
     """
-    return await _call_off_loop(plugin, wallet, "prepare_will")
+    return _with_newer_warning(await _call_off_loop(plugin, wallet, "prepare_will"))
 
 
 @plugin_command("nw", plugin_name)

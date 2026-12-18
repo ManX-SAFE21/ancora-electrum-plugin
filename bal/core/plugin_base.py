@@ -215,9 +215,19 @@ class BalPlugin(BasePlugin):
 
     def __init__(self, parent, config, name):
         """Set up the plugin's data folder and every ``bal_*`` setting
-        (``BalConfig`` objects over Electrum's config)."""
+        (``BalConfig`` objects over Electrum's config).
+
+        #236: also logs once when this Electrum is newer than the tested one
+        (the GUI shows a box; the log is what the CLI and daemon users see).
+        """
         self.logger = get_logger(__name__)
         BasePlugin.__init__(self, parent, config, name)
+        try:
+            from . import compat
+
+            compat.newer()
+        except Exception as e:  # a warning must never stop the plugin
+            self.logger.warning(f"newer Electrum check not run: {e!r}")
 
         # Base directory for plugin data inside the Electrum data dir.
         self.base_dir = os.path.join(config.electrum_path(), "bal")

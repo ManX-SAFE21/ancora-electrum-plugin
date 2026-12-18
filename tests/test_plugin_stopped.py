@@ -249,7 +249,7 @@ def test_prepare_builds_nothing(sessions, stopped, password):
     s = sessions("keys", password)
     s.prepare()
     assert s.bw.willitems == {}
-    assert _last_error(s) == compat.STOPPED
+    assert _last_error(s) == compat.stopped_text()
     assert s.world.pushed == [] and _password_questions(s) == []
 
 
@@ -260,7 +260,7 @@ def test_menu_commands_are_refused(sessions, stopped, password):
     s = sessions("keys", password)
     for run in (s.menu_sign, s.menu_broadcast, s.menu_invalidate):
         run()
-        assert _last_error(s) == compat.STOPPED
+        assert _last_error(s) == compat.stopped_text()
     assert s.world.pushed == [] and s.world.broadcast_log == []
     assert _password_questions(s) == [] and s.bw.willitems == {}
 
@@ -305,7 +305,7 @@ def test_offline_signing_signs_nothing_when_stopped(stick, monkeypatch):
     items = _file_items(offline, path)
     monkeypatch.setattr(compat, "missing", lambda: MISSING)
     result, outcome = engine.sign_file(offline.wallet, items, PW)
-    assert result.error == compat.STOPPED and "Plugin stopped" in result.error
+    assert result.error == compat.stopped_text() and "Plugin stopped" in result.error
     assert result.signed == []
     assert not any(w.get_status("COMPLETE") for w in items.values())
     for item in items.values():
@@ -339,7 +339,7 @@ def test_merge_is_refused_and_changes_nothing(stick, monkeypatch):
         m.setattr(compat, "missing", lambda: MISSING)
         with pytest.raises(engine_merge.MergeRefusedError) as caught:
             engine_merge.merge_will(online.bw, imported())
-    assert compat.STOPPED in str(caught.value)
+    assert compat.stopped_text() in str(caught.value)
     assert {wid: w.to_dict() for wid, w in online.bw.willitems.items()} == before_items
     assert _will_json(online) == before_stored
     assert saves == []
@@ -395,9 +395,9 @@ def test_banner_shows_and_hides():
     "stopped", hidden again with ``None``."""
     box = CompatBanner()
     assert box.isHidden() and box.kind is None
-    box.show_state("stopped", compat.STOPPED, compat.STOPPED_DETAIL)
+    box.show_state("stopped", compat.stopped_text(), compat.STOPPED_DETAIL)
     assert box.kind == "stopped" and not box.isHidden()
-    assert box.big.text() == compat.STOPPED
+    assert box.big.text() == compat.stopped_text()
     assert box.small.text() == compat.STOPPED_DETAIL
     assert not box.small.isHidden()
     assert "#C62828" in box.styleSheet()
@@ -418,6 +418,6 @@ def test_window_banner_follows_missing(sessions, monkeypatch):
         m.setattr(compat, "missing", lambda: MISSING)
         s.bw.update_compat_banner()
         assert not s.bw.compat_banner.isHidden()
-        assert s.bw.compat_banner.big.text() == compat.STOPPED
+        assert s.bw.compat_banner.big.text() == compat.stopped_text()
     s.bw.update_compat_banner()
     assert s.bw.compat_banner.isHidden()

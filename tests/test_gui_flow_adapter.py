@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), os.pardir))
 from PyQt6.QtWidgets import QApplication
 
 import bal.i18n
-from bal.core import datetext
+from bal.core import compat, datetext
 from bal.core.checkalive import check_alive_renewal
 from bal.core.messages import check_alive_message
 from bal.engine import check
@@ -35,7 +35,6 @@ from bal.engine.ui import CheckRun, Step
 from bal.gui.qt.dialogs import BalBuildWillDialog
 from bal.gui.qt.flow_adapter import (
     CHOOSE_DATE,
-    ELECTRUM_INCOMPATIBLE,
     REST_CANCELLED,
     SETTINGS_UNAVAILABLE,
     DialogFlowUI,
@@ -171,7 +170,7 @@ def _notes():
                                     ("alert", REST_CANCELLED.format(2)),
                                     "warnings"),
         # #237: this Electrum lacks something the plugin needs: it stops.
-        "electrum_incompatible": ({}, ("error", ELECTRUM_INCOMPATIBLE),
+        "electrum_incompatible": ({}, ("error", compat.stopped_text()),
                                   "problems"),
     }
 

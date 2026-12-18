@@ -169,7 +169,6 @@ from .dialogs import (
 from .explainer import show_explainer
 from .flow_adapter import (
     CHOOSE_DATE_FIRST,
-    ELECTRUM_INCOMPATIBLE,
     REST_CANCELLED,
     SETTINGS_UNAVAILABLE,
 )
@@ -267,7 +266,7 @@ def _stopped_by_hold(window):
         return False
     _logger.info(f"command refused: delivery hold ({hold.code})")
     if isinstance(hold, delivery.ElectrumIncompatible):
-        window.show_error(_(ELECTRUM_INCOMPATIBLE))
+        window.show_error(compat.stopped_text())
     elif isinstance(hold, delivery.DeliverySettingsUnavailable):
         window.show_error(_(SETTINGS_UNAVAILABLE))
     elif isinstance(hold, delivery.DeliveryRestCancelled):
@@ -1092,15 +1091,21 @@ class BalWindow:
         """Show or hide the Will tab's box about Electrum itself (#237).
 
         Red "Plugin stopped" when this Electrum lacks something the plugin
-        needs (:func:`bal.core.compat.missing`, computed once). Never raises.
+        needs (:func:`bal.core.compat.missing`, computed once); else orange
+        when it is newer than the tested one (#236,
+        :func:`bal.core.compat.newer`): the red one wins, it says more.
+        Never raises.
         """
         banner = getattr(self, "compat_banner", None)
         if banner is None:
             return
         try:
             if compat.missing():
-                banner.show_state("stopped", _(compat.STOPPED),
+                banner.show_state("stopped", compat.stopped_text(),
                                   _(compat.STOPPED_DETAIL))
+            elif compat.newer():
+                banner.show_state("newer", compat.newer_text(),
+                                  compat.newer_detail_text())
             else:
                 banner.show_state(None)
         except Exception as e:
@@ -2499,7 +2504,7 @@ class BalWindow:
                 )
             except delivery.ElectrumIncompatible:
                 # #237: "Plugin stopped": nothing is prepared.
-                self.show_error(_(ELECTRUM_INCOMPATIBLE))
+                self.show_error(compat.stopped_text())
                 return
             except delivery.DeliverySettingsUnavailable:
                 # #123, fail closed: nothing is prepared on display-only values.

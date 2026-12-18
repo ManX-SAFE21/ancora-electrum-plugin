@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BAL Electrum plugin VERSION\n"
 "Report-Msgid-Bugs-To: info@bitcoin-after.life\n"
-"POT-Creation-Date: 2026-12-17 22:19+0100\n"
+"POT-Creation-Date: 2026-12-18 13:27+0100\n"
 "PO-Revision-Date: 2026-09-26 22:02+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it_IT\n"
@@ -66,13 +66,24 @@ msgstr "firmato"
 msgid "interrupted"
 msgstr "interrotto"
 
-#: bal/core/compat.py:34
-msgid "Plugin stopped: this version of Electrum is not compatible with Àncòra. Update Àncòra. Nothing is signed or sent."
-msgstr "Plugin fermo: questa versione di Electrum non è compatibile con Àncòra. Aggiorna Àncòra. Non viene firmato né inviato niente."
+#: bal/core/compat.py:40
+#, python-brace-format
+msgid "Plugin stopped: this version of Electrum is not compatible with {}. Update {}. Nothing is signed or sent."
+msgstr "Plugin fermo: questa versione di Electrum non è compatibile con {}. Aggiorna {}. Non viene firmato né inviato niente."
 
-#: bal/core/compat.py:39
+#: bal/core/compat.py:45
 msgid "The will already sent to the will-executors does not change. You can still look at the heirs, the will and its history."
 msgstr "Il testamento già inviato ai will-executor non cambia. Puoi ancora guardare gli eredi, il testamento e la sua storia."
+
+#: bal/core/compat.py:53
+#, python-brace-format
+msgid "This version of Electrum is newer than the ones tested with {}. Before signing or sending, check whether there is an update of {}."
+msgstr "Questa versione di Electrum è più nuova di quelle provate con {}. Prima di firmare o inviare, controlla se c'è un aggiornamento di {}."
+
+#: bal/core/compat.py:58
+#, python-brace-format
+msgid "Electrum {} — {} {} tested up to Electrum {} · safe21.io"
+msgstr "Electrum {} — {} {} provato fino a Electrum {} · safe21.io"
 
 #: bal/core/datetext.py:31
 msgid "January"
@@ -165,7 +176,7 @@ msgstr "In vigore ora: {}"
 msgid "After signing: {}"
 msgstr "Dopo la firma: {}"
 
-#: bal/core/datetext.py:143 bal/core/summary.py:784 bal/gui/qt/widgets.py:3224
+#: bal/core/datetext.py:143 bal/core/summary.py:784 bal/gui/qt/widgets.py:3230
 #, python-brace-format
 msgid "delivery {}"
 msgstr "consegna {}"
@@ -379,7 +390,7 @@ msgstr "il tuo indirizzo"
 #: bal/gui/qt/basic_wizard.py:1204 bal/gui/qt/dialogs.py:543
 #: bal/gui/qt/dialogs.py:3382 bal/gui/qt/dialogs.py:4853
 #: bal/gui/qt/offline_sign.py:338 bal/gui/qt/report_pages.py:552
-#: bal/gui/qt/widgets.py:3319
+#: bal/gui/qt/widgets.py:3325
 msgid "Heirs"
 msgstr "Eredi"
 
@@ -523,7 +534,7 @@ msgstr "Finché non crei il testamento, nessuno riceverà i tuoi bitcoin."
 msgid "The delivery date has passed"
 msgstr "La data di consegna è passata"
 
-#: bal/core/future.py:441 bal/core/summary.py:748 bal/gui/qt/window.py:2719
+#: bal/core/future.py:441 bal/core/summary.py:748 bal/gui/qt/window.py:2724
 msgid "Your will is in force"
 msgstr "Il tuo testamento è in vigore"
 
@@ -826,7 +837,7 @@ msgstr ""
 msgid "There is already a message in the will: edit that one."
 msgstr "C'è già un messaggio nel testamento: modifica quello."
 
-#: bal/core/messages.py:694 bal/gui/qt/window.py:1823
+#: bal/core/messages.py:694 bal/gui/qt/window.py:1828
 msgid "Write a name for the heir."
 msgstr "Scrivi un nome per l'erede."
 
@@ -868,7 +879,7 @@ msgstr "La data di questo erede non è valida."
 msgid "The amount is not valid: write a number, or a percentage such as 25%."
 msgstr "L'importo non è valido: scrivi un numero, oppure una percentuale come 25%."
 
-#: bal/core/plugin_base.py:394
+#: bal/core/plugin_base.py:404
 msgid ""
 "Àncòra will execution of $wallet_name\r\n"
 " heirs list:  \r\n"
@@ -878,35 +889,35 @@ msgstr ""
 " elenco eredi:  \r\n"
 "$heirs_complete"
 
-#: bal/core/plugin_base.py:400
+#: bal/core/plugin_base.py:410
 msgid "Àncòra - Will execution of $wallet_name"
 msgstr "Àncòra - Esecuzione del testamento di $wallet_name"
 
-#: bal/core/report.py:46 bal/gui/qt/widgets.py:2993
+#: bal/core/report.py:46 bal/gui/qt/widgets.py:2999
 msgid "received and verified"
 msgstr "ricevuto e verificato"
 
-#: bal/core/report.py:47 bal/gui/qt/widgets.py:2994
+#: bal/core/report.py:47 bal/gui/qt/widgets.py:3000
 msgid "received, to be verified"
 msgstr "ricevuto, da verificare"
 
-#: bal/core/report.py:48 bal/gui/qt/widgets.py:2997
+#: bal/core/report.py:48 bal/gui/qt/widgets.py:3003
 msgid "to send"
 msgstr "da inviare"
 
-#: bal/core/report.py:49 bal/gui/qt/widgets.py:2996
+#: bal/core/report.py:49 bal/gui/qt/widgets.py:3002
 msgid "to sign"
 msgstr "da firmare"
 
-#: bal/core/report.py:50 bal/gui/qt/graph_view.py:90 bal/gui/qt/widgets.py:2995
+#: bal/core/report.py:50 bal/gui/qt/graph_view.py:90 bal/gui/qt/widgets.py:3001
 msgid "not received"
 msgstr "non ricevuto"
 
-#: bal/core/report.py:52 bal/gui/qt/widgets.py:2998
+#: bal/core/report.py:52 bal/gui/qt/widgets.py:3004
 msgid "deselected: not sent"
 msgstr "deselezionato: non inviato"
 
-#: bal/core/report.py:54 bal/gui/qt/widgets.py:2999
+#: bal/core/report.py:54 bal/gui/qt/widgets.py:3005
 msgid "excluded: has the will, no longer verified"
 msgstr "escluso: ha il testamento, non più verificato"
 
@@ -948,7 +959,7 @@ msgstr "prossima verifica dal {when}"
 #: bal/gui/qt/dialogs.py:3311 bal/gui/qt/future_view.py:317
 #: bal/gui/qt/lists.py:765 bal/gui/qt/report_pages.py:397
 #: bal/gui/qt/report_pages.py:552 bal/gui/qt/theme.py:233
-#: bal/gui/qt/widgets.py:3364
+#: bal/gui/qt/widgets.py:3370
 msgid "Will-Executor"
 msgstr "Will-Executor"
 
@@ -1075,7 +1086,7 @@ msgstr "Controlla"
 
 #: bal/core/summary.py:644 bal/gui/qt/future_view.py:297
 #: bal/gui/qt/future_view.py:302 bal/gui/qt/future_view.py:404
-#: bal/gui/qt/report_pages.py:395 bal/gui/qt/window.py:2305
+#: bal/gui/qt/report_pages.py:395 bal/gui/qt/window.py:2310
 msgid "Check Alive"
 msgstr "Verifica se sei vivo"
 
@@ -1088,7 +1099,7 @@ msgstr "È passata la data di «Verifica se sei vivo»: rinnova il testamento"
 msgid "If you do not renew it, your will stays valid and will be delivered on {}."
 msgstr "Se non lo rinnovi, il testamento resta valido e verrà consegnato il {}."
 
-#: bal/core/summary.py:672 bal/gui/qt/window.py:2307
+#: bal/core/summary.py:672 bal/gui/qt/window.py:2312
 msgid "Renew"
 msgstr "Rinnova"
 
@@ -1226,7 +1237,7 @@ msgid "Error"
 msgstr "Errore"
 
 #: bal/core/will.py:3439 bal/gui/qt/dialogs.py:1120
-#: bal/gui/qt/flow_adapter.py:121
+#: bal/gui/qt/flow_adapter.py:119
 msgid "Expired"
 msgstr "Scaduto"
 
@@ -1372,7 +1383,7 @@ msgstr "rinominato: {old} → {new}"
 msgid "The percentages you wrote add up to {}: the will always spends the whole balance, so the shares are recalculated in proportion."
 msgstr "Le percentuali che hai scritto sommano al {}: il testamento spende sempre tutto il saldo, quindi le quote vengono ricalcolate in proporzione."
 
-#: bal/core/will_changes.py:880 bal/gui/qt/widgets.py:3304
+#: bal/core/will_changes.py:880 bal/gui/qt/widgets.py:3310
 msgid "Real shares"
 msgstr "Quote reali"
 
@@ -1392,7 +1403,7 @@ msgid "removed: {}"
 msgstr "tolto: {}"
 
 #: bal/core/will_changes.py:893 bal/gui/qt/basic_wizard.py:1208
-#: bal/gui/qt/window.py:1939
+#: bal/gui/qt/window.py:1944
 msgid "Message"
 msgstr "Messaggio"
 
@@ -1456,7 +1467,7 @@ msgstr "non disponibile (503)"
 msgid "error {}"
 msgstr "errore {}"
 
-#: bal/core/willexecutors.py:546 bal/gui/qt/window.py:3513
+#: bal/core/willexecutors.py:546 bal/gui/qt/window.py:3518
 msgid "Waiting..."
 msgstr "In attesa..."
 
@@ -1470,12 +1481,12 @@ msgstr "nessuna risposta in {seconds} s, nuovo tentativo tra {pause} s"
 msgid "no answer in {} s"
 msgstr "nessuna risposta in {} s"
 
-#: bal/core/willexecutors.py:698 bal/gui/qt/window.py:642
-#: bal/gui/qt/window.py:3521
+#: bal/core/willexecutors.py:698 bal/gui/qt/window.py:641
+#: bal/gui/qt/window.py:3526
 msgid "Success"
 msgstr "Riuscito"
 
-#: bal/core/willexecutors.py:708 bal/gui/qt/window.py:3523
+#: bal/core/willexecutors.py:708 bal/gui/qt/window.py:3528
 msgid "Failed"
 msgstr "Fallito"
 
@@ -1880,7 +1891,7 @@ msgstr "I will-executor sono servizi che conservano il testamento firmato e lo i
 msgid "<b>No will-executor answers.</b><br>Check your internet connection and press «Retry»."
 msgstr "<b>Nessun will-executor risponde.</b><br>Controlla la connessione a internet e premi «Riprova»."
 
-#: bal/gui/qt/basic_wizard.py:1114 bal/gui/qt/widgets.py:3355
+#: bal/gui/qt/basic_wizard.py:1114 bal/gui/qt/widgets.py:3361
 msgid "Retry"
 msgstr "Riprova"
 
@@ -2052,7 +2063,7 @@ msgstr "Torna a una sola consegna"
 
 #: bal/gui/qt/deliveries.py:334 bal/gui/qt/dialogs.py:517
 #: bal/gui/qt/dialogs.py:2453 bal/gui/qt/dialogs.py:6379
-#: bal/gui/qt/offline_sign.py:442 bal/gui/qt/window.py:825
+#: bal/gui/qt/offline_sign.py:442 bal/gui/qt/window.py:824
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -2291,7 +2302,7 @@ msgstr "Posticipato: invalidazione del vecchio testamento"
 msgid "Back to one delivery: invalidating the will in several deliveries"
 msgstr "Ritorno a una sola consegna: invalido il testamento in più consegne"
 
-#: bal/gui/qt/dialogs.py:1143 bal/gui/qt/flow_adapter.py:115
+#: bal/gui/qt/dialogs.py:1143 bal/gui/qt/flow_adapter.py:113
 msgid "No Heirs"
 msgstr "Nessun erede"
 
@@ -2402,13 +2413,13 @@ msgstr "Tempo scaduto - nessuna risposta"
 
 #: bal/gui/qt/dialogs.py:1760 bal/gui/qt/dialogs.py:2078
 #: bal/gui/qt/dialogs.py:3964 bal/gui/qt/dialogs.py:4340
-#: bal/gui/qt/flow_adapter.py:118 bal/gui/qt/window.py:4287
+#: bal/gui/qt/flow_adapter.py:116 bal/gui/qt/window.py:4292
 msgid "Ok"
 msgstr "OK"
 
 #: bal/gui/qt/dialogs.py:1760 bal/gui/qt/dialogs.py:2082
 #: bal/gui/qt/dialogs.py:2116 bal/gui/qt/dialogs.py:4344
-#: bal/gui/qt/window.py:4289
+#: bal/gui/qt/window.py:4294
 msgid "Ko"
 msgstr "Ko"
 
@@ -2418,7 +2429,7 @@ msgid "checking {} - {}"
 msgstr "controllo {} - {}"
 
 #: bal/gui/qt/dialogs.py:1774 bal/gui/qt/dialogs.py:3915
-#: bal/gui/qt/dialogs.py:4292 bal/gui/qt/window.py:3554
+#: bal/gui/qt/dialogs.py:4292 bal/gui/qt/window.py:3559
 msgid "Waiting"
 msgstr "In attesa"
 
@@ -2578,7 +2589,7 @@ msgstr ""
 "FIRMALA e poi TRASMETTILA per invalidare il vecchio testamento.\n"
 "Quando l'invalidazione è confermata, premi il pulsante Controlla per completare il testamento."
 
-#: bal/gui/qt/dialogs.py:2957 bal/gui/qt/window.py:2541
+#: bal/gui/qt/dialogs.py:2957 bal/gui/qt/window.py:2546
 msgid "Check Alive must be after today and before the delivery date, please update it"
 msgstr "La data della verifica se sei vivo deve essere dopo oggi e prima della data di consegna: aggiornala"
 
@@ -2722,7 +2733,7 @@ msgstr "Prossimi passi (manuali): premi 'Firma' per firmare il testamento, poi '
 msgid "Next step (manual): press 'Sign' to sign your will."
 msgstr "Prossimo passo (manuale): premi 'Firma' per firmare il testamento."
 
-#: bal/gui/qt/dialogs.py:3739 bal/gui/qt/window.py:2714
+#: bal/gui/qt/dialogs.py:3739 bal/gui/qt/window.py:2719
 msgid "Next step (manual): press 'Broadcast will' to send your will to the will-executors."
 msgstr "Prossimo passo (manuale): premi 'Invia' per inviare il testamento ai Will-Executor."
 
@@ -2764,10 +2775,10 @@ msgid "Details (log)"
 msgstr "Dettagli (registro)"
 
 #: bal/gui/qt/dialogs.py:4245 bal/gui/qt/dialogs.py:4257
-#: bal/gui/qt/flow_adapter.py:96 bal/gui/qt/flow_adapter.py:115
-#: bal/gui/qt/flow_adapter.py:118 bal/gui/qt/flow_adapter.py:121
-#: bal/gui/qt/flow_adapter.py:125 bal/gui/qt/flow_adapter.py:132
-#: bal/gui/qt/flow_adapter.py:137 bal/gui/qt/flow_adapter.py:143
+#: bal/gui/qt/flow_adapter.py:94 bal/gui/qt/flow_adapter.py:113
+#: bal/gui/qt/flow_adapter.py:116 bal/gui/qt/flow_adapter.py:119
+#: bal/gui/qt/flow_adapter.py:123 bal/gui/qt/flow_adapter.py:130
+#: bal/gui/qt/flow_adapter.py:135 bal/gui/qt/flow_adapter.py:141
 msgid "Checking variables"
 msgstr "Controllo dei parametri"
 
@@ -2788,7 +2799,7 @@ msgid "Signing your will…"
 msgstr "Firma del testamento…"
 
 #: bal/gui/qt/dialogs.py:4344 bal/gui/qt/dialogs.py:4350
-#: bal/gui/qt/flow_adapter.py:132 bal/gui/qt/flow_adapter.py:137
+#: bal/gui/qt/flow_adapter.py:130 bal/gui/qt/flow_adapter.py:135
 msgid "Stopped"
 msgstr "Fermato"
 
@@ -2981,7 +2992,7 @@ msgid "Export…"
 msgstr "Esporta…"
 
 #: bal/gui/qt/dialogs.py:5366 bal/gui/qt/dialogs.py:5607
-#: bal/gui/qt/window.py:3675 bal/gui/qt/window.py:3688
+#: bal/gui/qt/window.py:3680 bal/gui/qt/window.py:3693
 msgid "Audio MODEM plugin is not available."
 msgstr "Il plugin Audio MODEM non è disponibile."
 
@@ -3219,7 +3230,7 @@ msgstr ""
 "Salva un file firmato da portare sul dispositivo che trasmette il piano, oppure mostra le transazioni firmate come codici QR."
 
 #: bal/gui/qt/dialogs.py:6481 bal/gui/qt/offline_sign.py:1199
-#: bal/gui/qt/window.py:3390
+#: bal/gui/qt/window.py:3395
 #, python-brace-format
 msgid "Could not sign the transaction: {}"
 msgstr "Impossibile firmare la transazione: {}"
@@ -3249,11 +3260,11 @@ msgstr "Scegli la data di consegna"
 msgid "Delivery {} was executed and the remaining deliveries were cancelled (the coins that paid them were spent): no will is in force, and nothing is prepared, signed or sent. To prepare a new will, press \"Back to one delivery\" in the window \"Inheritance in several deliveries\" (Tools in the Will tab, ADVANCED mode), then choose a new date and press 'Check your will'."
 msgstr "La consegna {} è stata eseguita e le consegne rimaste sono state annullate (le monete che le pagavano sono state spese): nessun testamento è in vigore, e non viene preparato, firmato né inviato niente. Per preparare un testamento nuovo premi \"Torna a una sola consegna\" nella finestra \"Eredità in più consegne\" (Tools nella scheda Testamento, modalità AVANZATO), poi scegli una data nuova e premi 'Controlla'."
 
-#: bal/gui/qt/flow_adapter.py:127
+#: bal/gui/qt/flow_adapter.py:125
 msgid "Check Alive passed"
 msgstr "Check Alive passato"
 
-#: bal/gui/qt/flow_adapter.py:175
+#: bal/gui/qt/flow_adapter.py:173
 msgid ""
 "In the inheritance process, the entire wallet will always be fully emptied. \n"
 "Your settings require an adjustment of the amounts"
@@ -3261,7 +3272,7 @@ msgstr ""
 "Nel processo di eredità il portafoglio viene sempre svuotato del tutto. \n"
 "Le tue impostazioni richiedono una correzione degli importi"
 
-#: bal/gui/qt/flow_adapter.py:184 bal/gui/qt/window.py:2535
+#: bal/gui/qt/flow_adapter.py:182 bal/gui/qt/window.py:2540
 #, python-brace-format
 msgid "Will-executor fee too high: {}"
 msgstr "Commissione del Will-Executor troppo alta: {}"
@@ -3418,16 +3429,16 @@ msgstr "{a} e {b} hanno lo stesso indirizzo: tienine solo uno."
 msgid "There are {} messages in the will: only one is allowed. Delete the others (right click, Delete)."
 msgstr "Nel testamento ci sono {} messaggi: ne è permesso uno solo. Elimina gli altri (tasto destro, Elimina)."
 
-#: bal/gui/qt/lists.py:208 bal/gui/qt/window.py:1638
+#: bal/gui/qt/lists.py:208 bal/gui/qt/window.py:1643
 msgid "Name"
 msgstr "Nome"
 
-#: bal/gui/qt/lists.py:210 bal/gui/qt/window.py:1643
+#: bal/gui/qt/lists.py:210 bal/gui/qt/window.py:1648
 msgid "Bitcoin address"
 msgstr "Indirizzo Bitcoin"
 
 #: bal/gui/qt/lists.py:211 bal/gui/qt/report_pages.py:496
-#: bal/gui/qt/window.py:1529
+#: bal/gui/qt/window.py:1534
 msgid "Amount"
 msgstr "Importo"
 
@@ -3587,7 +3598,7 @@ msgstr "Mostra"
 msgid "Inheritance in several deliveries (Multiverse)…"
 msgstr "Eredità in più consegne (Multiverso)…"
 
-#: bal/gui/qt/lists.py:1751 bal/gui/qt/window.py:554
+#: bal/gui/qt/lists.py:1751 bal/gui/qt/window.py:553
 msgid "Sign the will offline…"
 msgstr "Firma offline il testamento…"
 
@@ -3599,7 +3610,7 @@ msgstr "Crea / Modifica il tuo testamento"
 msgid "Wizard - Build your will"
 msgstr "Procedura guidata - Crea il tuo testamento"
 
-#: bal/gui/qt/lists.py:1776 bal/gui/qt/window.py:821
+#: bal/gui/qt/lists.py:1776 bal/gui/qt/window.py:820
 msgid "Check your will"
 msgstr "Controlla"
 
@@ -3721,7 +3732,7 @@ msgstr "Deseleziona tutti"
 msgid "Deselect only invalid"
 msgstr "Deseleziona solo i non validi"
 
-#: bal/gui/qt/lists.py:2483 bal/gui/qt/window.py:1440
+#: bal/gui/qt/lists.py:2483 bal/gui/qt/window.py:1445
 #, python-brace-format
 msgid "Edit: {}"
 msgstr "Modifica: {}"
@@ -4820,7 +4831,7 @@ msgstr "Modalità del plugin (vale per tutti i portafogli)"
 msgid "Several deliveries (Multiverse)"
 msgstr "Più consegne (Multiverso)"
 
-#: bal/gui/qt/widgets.py:1131 bal/gui/qt/window.py:1676
+#: bal/gui/qt/widgets.py:1131 bal/gui/qt/window.py:1681
 msgid "Edit the deliveries…"
 msgstr "Modifica le consegne…"
 
@@ -4903,425 +4914,425 @@ msgstr "Will-Executor:"
 msgid "What changes compared with the will in force"
 msgstr "Cosa cambia rispetto al testamento in vigore"
 
-#: bal/gui/qt/widgets.py:2767 bal/gui/qt/widgets.py:3159
+#: bal/gui/qt/widgets.py:2773 bal/gui/qt/widgets.py:3165
 msgid "Open Will-Executors"
 msgstr "Apri Will-Executor"
 
-#: bal/gui/qt/widgets.py:2982
+#: bal/gui/qt/widgets.py:2988
 #, python-brace-format
 msgid "no answer ({} s)"
 msgstr "nessuna risposta ({} s)"
 
-#: bal/gui/qt/widgets.py:2983
+#: bal/gui/qt/widgets.py:2989
 msgid "no answer"
 msgstr "nessuna risposta"
 
-#: bal/gui/qt/widgets.py:2987
+#: bal/gui/qt/widgets.py:2993
 #, python-brace-format
 msgid "received, no answer to the check ({} s)"
 msgstr "ricevuto, non risponde alla verifica ({} s)"
 
-#: bal/gui/qt/widgets.py:2988
+#: bal/gui/qt/widgets.py:2994
 msgid "received, no answer to the check"
 msgstr "ricevuto, non risponde alla verifica"
 
-#: bal/gui/qt/widgets.py:2990
+#: bal/gui/qt/widgets.py:2996
 msgid "waiting…"
 msgstr "in attesa…"
 
-#: bal/gui/qt/widgets.py:2991
+#: bal/gui/qt/widgets.py:2997
 msgid "received"
 msgstr "ricevuto"
 
-#: bal/gui/qt/widgets.py:2992
+#: bal/gui/qt/widgets.py:2998
 msgid "received, verifying…"
 msgstr "ricevuto, verifica in corso…"
 
-#: bal/gui/qt/widgets.py:3195
+#: bal/gui/qt/widgets.py:3201
 msgid "Amount moved"
 msgstr "Importo spostato"
 
-#: bal/gui/qt/widgets.py:3201 bal/gui/qt/widgets.py:3204
+#: bal/gui/qt/widgets.py:3207 bal/gui/qt/widgets.py:3210
 msgid "Destination"
 msgstr "Destinazione"
 
-#: bal/gui/qt/widgets.py:3202
+#: bal/gui/qt/widgets.py:3208
 #, python-brace-format
 msgid "an address that is NOT of this wallet: {}"
 msgstr "un indirizzo che NON è di questo portafoglio: {}"
 
-#: bal/gui/qt/widgets.py:3204
+#: bal/gui/qt/widgets.py:3210
 #, python-brace-format
 msgid "a new address of your wallet: {}"
 msgstr "un nuovo indirizzo del tuo portafoglio: {}"
 
-#: bal/gui/qt/widgets.py:3206
+#: bal/gui/qt/widgets.py:3212
 msgid "your bitcoin stay yours: they come back to this wallet"
 msgstr "i bitcoin restano tuoi: tornano in questo portafoglio"
 
-#: bal/gui/qt/widgets.py:3208
+#: bal/gui/qt/widgets.py:3214
 msgid "Network fee"
 msgstr "Commissione di rete"
 
-#: bal/gui/qt/widgets.py:3209
+#: bal/gui/qt/widgets.py:3215
 #, python-brace-format
 msgid "{} sat"
 msgstr "{} sat"
 
-#: bal/gui/qt/widgets.py:3210
+#: bal/gui/qt/widgets.py:3216
 #, python-brace-format
 msgid "{} sat/vB"
 msgstr "{} sat/vB"
 
-#: bal/gui/qt/widgets.py:3217
+#: bal/gui/qt/widgets.py:3223
 msgid "the will"
 msgstr "il testamento"
 
-#: bal/gui/qt/widgets.py:3219
+#: bal/gui/qt/widgets.py:3225
 msgid "1 copy at the will-executors"
 msgstr "1 copia presso i will-executor"
 
-#: bal/gui/qt/widgets.py:3220
+#: bal/gui/qt/widgets.py:3226
 #, python-brace-format
 msgid "{} copies at the will-executors"
 msgstr "{} copie presso i will-executor"
 
-#: bal/gui/qt/widgets.py:3221
+#: bal/gui/qt/widgets.py:3227
 msgid "Wills it makes useless"
 msgstr "Testamenti che rende inutili"
 
-#: bal/gui/qt/widgets.py:3228
+#: bal/gui/qt/widgets.py:3234
 msgid "and 1 older version"
 msgstr "e 1 altra versione più vecchia"
 
-#: bal/gui/qt/widgets.py:3229
+#: bal/gui/qt/widgets.py:3235
 #, python-brace-format
 msgid "and {} older versions"
 msgstr "e altre {} versioni più vecchie"
 
-#: bal/gui/qt/widgets.py:3264
+#: bal/gui/qt/widgets.py:3270
 msgid "Check the list: by signing, this becomes your will. If something is wrong, press Cancel at the password request: nothing else changes (the new names are already saved)."
 msgstr "Controlla l'elenco: firmando, questo diventa il tuo testamento. Se qualcosa non va, premi Annulla alla richiesta della password: non cambia nient'altro (i nuovi nomi sono già salvati)."
 
-#: bal/gui/qt/widgets.py:3268
+#: bal/gui/qt/widgets.py:3274
 msgid "Check the list: by signing, this becomes your will. If something is wrong, press Cancel at the password request: nothing changes."
 msgstr "Controlla l'elenco: firmando, questo diventa il tuo testamento. Se qualcosa non va, premi Annulla alla richiesta della password: non cambia niente."
 
-#: bal/gui/qt/widgets.py:3280
+#: bal/gui/qt/widgets.py:3286
 msgid "Show the transaction"
 msgstr "Mostra la transazione"
 
-#: bal/gui/qt/widgets.py:3284
+#: bal/gui/qt/widgets.py:3290
 msgid "Invalidation of the old will"
 msgstr "Invalidazione del vecchio testamento"
 
-#: bal/gui/qt/widgets.py:3292
+#: bal/gui/qt/widgets.py:3298
 msgid "What changed"
 msgstr "Cosa è cambiato"
 
-#: bal/gui/qt/widgets.py:3294
+#: bal/gui/qt/widgets.py:3300
 msgid "Attention"
 msgstr "Attenzione"
 
-#: bal/gui/qt/widgets.py:3295
+#: bal/gui/qt/widgets.py:3301
 msgid "What went wrong"
 msgstr "Cosa non è andato"
 
-#: bal/gui/qt/widgets.py:3342
+#: bal/gui/qt/widgets.py:3348
 #, python-brace-format
 msgid "received and verified on {when}"
 msgstr "ricevuto e verificato il {when}"
 
-#: bal/gui/qt/widgets.py:3351
+#: bal/gui/qt/widgets.py:3357
 msgid "Exclude"
 msgstr "Escludi"
 
-#: bal/gui/qt/widgets.py:3361
+#: bal/gui/qt/widgets.py:3367
 #, python-brace-format
 msgid "Next check from {when}"
 msgstr "Prossima verifica dal {when}"
 
-#: bal/gui/qt/widgets.py:3387
+#: bal/gui/qt/widgets.py:3393
 msgid "Your will now"
 msgstr "Il testamento adesso"
 
-#: bal/gui/qt/window.py:245
+#: bal/gui/qt/window.py:244
 msgid "Sending stopped: some copies may not have been sent. Press Check to verify."
 msgstr "Invio fermato: alcune copie potrebbero non essere state inviate. Premi Controlla per verificare."
 
-#: bal/gui/qt/window.py:247
+#: bal/gui/qt/window.py:246
 msgid "Nothing sent: the will is not signed yet."
 msgstr "Niente inviato: il testamento non è ancora firmato."
 
-#: bal/gui/qt/window.py:248
+#: bal/gui/qt/window.py:247
 msgid "Nothing to send: the will-executors have already received every copy."
 msgstr "Niente da inviare: i Will-Executor hanno già ricevuto tutte le copie."
 
-#: bal/gui/qt/window.py:250
+#: bal/gui/qt/window.py:249
 msgid "Nothing sent: no selected will-executor can receive the will."
 msgstr "Niente inviato: nessun Will-Executor selezionato può ricevere il testamento."
 
-#: bal/gui/qt/window.py:252
+#: bal/gui/qt/window.py:251
 msgid "Nothing sent: the will has no valid copy to send."
 msgstr "Niente inviato: il testamento non ha copie valide da inviare."
 
-#: bal/gui/qt/window.py:358
+#: bal/gui/qt/window.py:357
 msgid "This QR code does not contain a Bitcoin address."
 msgstr "Questo codice QR non contiene un indirizzo Bitcoin."
 
-#: bal/gui/qt/window.py:376
+#: bal/gui/qt/window.py:375
 msgid "The message changes: the will must be signed again."
 msgstr "Cambia il messaggio: il testamento va firmato di nuovo."
 
-#: bal/gui/qt/window.py:378
+#: bal/gui/qt/window.py:377
 msgid "You are changing who receives: the will must be signed again."
 msgstr "Stai cambiando chi riceve: il testamento va firmato di nuovo."
 
-#: bal/gui/qt/window.py:380
+#: bal/gui/qt/window.py:379
 msgid "The share changes: the will must be signed again."
 msgstr "Cambia la quota: il testamento va firmato di nuovo."
 
-#: bal/gui/qt/window.py:382 bal/gui/qt/window.py:1849
+#: bal/gui/qt/window.py:381 bal/gui/qt/window.py:1854
 msgid "Only the name changes: no need to sign."
 msgstr "Cambia solo il nome: non serve firmare."
 
-#: bal/gui/qt/window.py:537
+#: bal/gui/qt/window.py:536
 msgid "&Heirs"
 msgstr "&Eredi"
 
-#: bal/gui/qt/window.py:543
+#: bal/gui/qt/window.py:542
 msgid "&Will"
 msgstr "&Testamento"
 
-#: bal/gui/qt/window.py:547
+#: bal/gui/qt/window.py:546
 msgid "&Will-Executors"
 msgstr "&Will-Executor"
 
-#: bal/gui/qt/window.py:641
+#: bal/gui/qt/window.py:640
 #, python-brace-format
 msgid "Please restart Electrum to activate the {} plugin"
 msgstr "Riavvia Electrum per attivare il plugin {}."
 
-#: bal/gui/qt/window.py:728
+#: bal/gui/qt/window.py:727
 #, python-brace-format
 msgid "Your delivery date is now fixed: {}."
 msgstr "La tua data di consegna ora è fissa: {}."
 
-#: bal/gui/qt/window.py:733
+#: bal/gui/qt/window.py:732
 #, python-brace-format
 msgid "The shared setting (possibly changed from another wallet) was {old}; this wallet keeps the date of its will, {new}."
 msgstr "L'impostazione condivisa (forse cambiata da un altro portafoglio) era {old}; questo portafoglio mantiene la data del suo testamento, {new}."
 
-#: bal/gui/qt/window.py:741
+#: bal/gui/qt/window.py:740
 #, python-brace-format
 msgid "Your will was changed by another program. The delivery date now follows the will in force: {new} (before: {old})."
 msgstr "Il tuo testamento è stato cambiato da un altro programma. La data di consegna ora segue il testamento in vigore: {new} (prima: {old})."
 
-#: bal/gui/qt/window.py:748
+#: bal/gui/qt/window.py:747
 msgid "To use the later date again, choose it and press 'Check your will': first the old will needs an invalidation transaction (your bitcoin stay yours, you only pay the network fee)."
 msgstr "Per usare di nuovo la data più lontana, sceglila e premi 'Controlla': prima il vecchio testamento ha bisogno di una transazione di invalidazione (i bitcoin restano tuoi, paghi solo la commissione di rete)."
 
-#: bal/gui/qt/window.py:789
+#: bal/gui/qt/window.py:788
 #, python-brace-format
 msgid "The will prepared for {keep} is not signed and sent yet. The shared setting (possibly changed from another wallet) asked for a later date: {later}. Which date do you want?"
 msgstr "Il testamento preparato per il {keep} non è ancora firmato e inviato. L'impostazione condivisa (forse cambiata da un altro portafoglio) chiedeva una data più lontana: {later}. Quale data vuoi?"
 
-#: bal/gui/qt/window.py:793
+#: bal/gui/qt/window.py:792
 #, python-brace-format
 msgid "Keep {} (the will already prepared, no fee)"
 msgstr "Mantieni {} (il testamento già preparato, nessuna commissione)"
 
-#: bal/gui/qt/window.py:797
+#: bal/gui/qt/window.py:796
 #, python-brace-format
 msgid "Use {} (later: needs an invalidation transaction, you only pay the network fee)"
 msgstr "Usa {} (più lontana: serve una transazione di invalidazione, paghi solo la commissione di rete)"
 
-#: bal/gui/qt/window.py:878
+#: bal/gui/qt/window.py:877
 msgid "Open the table of the deliveries now?"
 msgstr "Aprire ora la tabella delle consegne?"
 
-#: bal/gui/qt/window.py:902
+#: bal/gui/qt/window.py:901
 msgid "The inheritance in several deliveries is available in ADVANCED mode only."
 msgstr "L'eredità in più consegne è disponibile solo in modalità AVANZATO."
 
-#: bal/gui/qt/window.py:905
+#: bal/gui/qt/window.py:904
 msgid "This wallet uses a renewable period, which has one delivery date. Choose \"Fixed date\" first (Build / Edit Your Will)."
 msgstr "Questo portafoglio usa un periodo rinnovabile, che ha una sola data di consegna. Scegli prima \"Data fissa\" (Crea / Modifica il tuo testamento)."
 
-#: bal/gui/qt/window.py:909
+#: bal/gui/qt/window.py:908
 msgid "There are no heirs: add them first."
 msgstr "Non ci sono eredi: aggiungili prima."
 
-#: bal/gui/qt/window.py:999 bal/gui/qt/window.py:3411
+#: bal/gui/qt/window.py:998 bal/gui/qt/window.py:3416
 msgid "Signing transactions..."
 msgstr "Firma delle transazioni..."
 
-#: bal/gui/qt/window.py:1361
+#: bal/gui/qt/window.py:1366
 msgid "This will is in several deliveries: to add or remove an heir, switch to ADVANCED, where you give them their shares in the table."
 msgstr "Questo testamento è in più consegne: per aggiungere o togliere un erede passa ad ADVANCED, dove gli dai le sue quote nella tabella."
 
-#: bal/gui/qt/window.py:1389
+#: bal/gui/qt/window.py:1394
 msgid "The heirs changed: the table of the deliveries must be updated before the will can be prepared. Open it now?"
 msgstr "Gli eredi sono cambiati: la tabella delle consegne va aggiornata prima di preparare il testamento. Aprirla ora?"
 
-#: bal/gui/qt/window.py:1438
+#: bal/gui/qt/window.py:1443
 msgid "New heir"
 msgstr "Nuovo erede"
 
-#: bal/gui/qt/window.py:1461
+#: bal/gui/qt/window.py:1466
 msgid "% Percentage"
 msgstr "% Percentuale"
 
-#: bal/gui/qt/window.py:1462
+#: bal/gui/qt/window.py:1467
 msgid "Fixed amount"
 msgstr "Importo fisso"
 
-#: bal/gui/qt/window.py:1476
+#: bal/gui/qt/window.py:1481
 msgid "Percentage: a share of the wallet balance (e.g. 30). The heirs' percentages are weights: together they share, in proportion, what is left after the fees and the fixed amounts (e.g. two heirs at 30 and no others: half each). Fixed amount: an exact amount in the wallet's unit, paid first. If no heir has a percentage, what is left over is shared among the heirs with a fixed amount, in proportion: the wallet is always emptied completely."
 msgstr "Percentuale: una quota del saldo del portafoglio (es. 30). Le percentuali degli eredi sono pesi: insieme si dividono, in proporzione, quello che resta dopo le commissioni e gli importi fissi (es. due eredi a 30 e nessun altro: metà ciascuno). Importo fisso: un importo esatto nell'unità del portafoglio, pagato per primo. Se nessun erede ha una percentuale, quello che avanza è diviso tra gli eredi con un importo fisso, in proporzione: il portafoglio viene sempre svuotato del tutto."
 
-#: bal/gui/qt/window.py:1486
+#: bal/gui/qt/window.py:1491
 msgid "One single address of the heir (e.g. bc1q…), taken from Receive in the heir's wallet. Not an xpub/zpub."
 msgstr "Un solo indirizzo dell'erede (es. bc1q…), preso da Ricevi nel portafoglio dell'erede. Non uno xpub/zpub."
 
-#: bal/gui/qt/window.py:1512
+#: bal/gui/qt/window.py:1517
 msgid "A share of the wallet balance (e.g. 30). The heirs' percentages share, in proportion, what is left after the fixed amounts."
 msgstr "Una quota del saldo del portafoglio (es. 30). Le percentuali degli eredi si dividono, in proporzione, quello che resta dopo gli importi fissi."
 
-#: bal/gui/qt/window.py:1516
+#: bal/gui/qt/window.py:1521
 #, python-brace-format
 msgid "An exact amount in {}, paid first. If no heir has a percentage, what is left over is shared among the heirs in proportion: the wallet is always emptied completely."
 msgstr "Un importo esatto in {}, pagato per primo. Se nessun erede ha una percentuale, quello che avanza è diviso tra gli eredi in proporzione: il portafoglio viene sempre svuotato del tutto."
 
-#: bal/gui/qt/window.py:1530
+#: bal/gui/qt/window.py:1535
 msgid "OP_RETURN Message"
 msgstr "Messaggio OP_RETURN"
 
-#: bal/gui/qt/window.py:1629
+#: bal/gui/qt/window.py:1634
 msgid "Add another heir"
 msgstr "Aggiungi un altro erede"
 
-#: bal/gui/qt/window.py:1640
+#: bal/gui/qt/window.py:1645
 msgid "Unique name or description about heir"
 msgstr "Nome univoco o descrizione dell'erede"
 
-#: bal/gui/qt/window.py:1645
+#: bal/gui/qt/window.py:1650
 msgid "Bitcoin address or OP_RETURN: prefix + hex data"
 msgstr "Indirizzo Bitcoin oppure prefisso OP_RETURN: + dati esadecimali"
 
-#: bal/gui/qt/window.py:1681
+#: bal/gui/qt/window.py:1686
 msgid "With the inheritance in several deliveries this amount counts only if you go back to one delivery."
 msgstr "Con l'eredità in più consegne questo importo conta solo se torni a una sola consegna."
 
-#: bal/gui/qt/window.py:1684
+#: bal/gui/qt/window.py:1689
 msgid "After OK you will be asked to open the table of the deliveries to give the heir a share."
 msgstr "Dopo OK ti verrà chiesto di aprire la tabella delle consegne per dare all'erede le sue quote."
 
-#: bal/gui/qt/window.py:1690
+#: bal/gui/qt/window.py:1695
 msgid "Shares"
 msgstr "Quote"
 
-#: bal/gui/qt/window.py:1705
+#: bal/gui/qt/window.py:1710
 msgid "With the inheritance in several deliveries each heir receives a share of the whole estate at each delivery. The shares are changed in the window \"Inheritance in several deliveries\" (Tools in the Will tab)."
 msgstr "Con l'eredità in più consegne ogni erede riceve una quota dell'intero patrimonio a ogni consegna. Le quote si cambiano nella finestra \"Eredità in più consegne\" (Tools nella scheda Testamento)."
 
-#: bal/gui/qt/window.py:1743
+#: bal/gui/qt/window.py:1748
 msgid "With the inheritance in several deliveries this amount is not used: it counts only if you go back to one delivery, and then you can change it."
 msgstr "Con l'eredità in più consegne questo importo non è usato: conta solo se torni a una sola consegna, e allora lo potrai cambiare."
 
-#: bal/gui/qt/window.py:1777
+#: bal/gui/qt/window.py:1782
 msgid "Notes"
 msgstr "Note"
 
-#: bal/gui/qt/window.py:1780
+#: bal/gui/qt/window.py:1785
 msgid "Private notes for you, kept only in this wallet; never sent to the will-executors or written on the blockchain."
 msgstr "Note private per te, conservate solo in questo portafoglio; mai inviate ai will-executor né scritte sulla blockchain."
 
-#: bal/gui/qt/window.py:1817 bal/gui/qt/window.py:1949
+#: bal/gui/qt/window.py:1822 bal/gui/qt/window.py:1954
 msgid "OP_RETURN message"
 msgstr "Messaggio OP_RETURN"
 
-#: bal/gui/qt/window.py:1858
+#: bal/gui/qt/window.py:1863
 #, python-brace-format
 msgid "The notes are too long: at most {} characters."
 msgstr "Le note sono troppo lunghe: al massimo {} caratteri."
 
-#: bal/gui/qt/window.py:1864
+#: bal/gui/qt/window.py:1869
 #, python-brace-format
 msgid "An heir named {} already exists."
 msgstr "Esiste già un erede di nome {}."
 
-#: bal/gui/qt/window.py:1869
+#: bal/gui/qt/window.py:1874
 #, python-brace-format
 msgid "An heir name cannot contain the sign {}."
 msgstr "Il nome di un erede non può contenere il segno {}."
 
-#: bal/gui/qt/window.py:1885
+#: bal/gui/qt/window.py:1890
 #, python-brace-format
 msgid "This address is already used by the heir {}."
 msgstr "Questo indirizzo è già usato dall'erede {}."
 
-#: bal/gui/qt/window.py:1931
+#: bal/gui/qt/window.py:1936
 msgid "A message in the will"
 msgstr "Un messaggio nel testamento"
 
-#: bal/gui/qt/window.py:1952
+#: bal/gui/qt/window.py:1957
 #, python-brace-format
 msgid "In the heirs list it is called \"{}\": the name is only for you, it is not written in the transaction."
 msgstr "Nella lista degli eredi si chiama \"{}\": il nome serve solo a te, non viene scritto nella transazione."
 
-#: bal/gui/qt/window.py:1980
+#: bal/gui/qt/window.py:1985
 msgid "Write the message."
 msgstr "Scrivi il messaggio."
 
-#: bal/gui/qt/window.py:2017
+#: bal/gui/qt/window.py:2022
 msgid "This address belongs to this same wallet: on the delivery date this heir's bitcoin would stay in this wallet instead of going to the heir. It is usually a mistake (an address copied from Receive). Use it anyway?"
 msgstr "Questo indirizzo appartiene a questo stesso portafoglio: alla consegna i bitcoin di questo erede resterebbero in questo portafoglio invece di andare all'erede. Di solito è un errore (un indirizzo copiato da Ricevi). Vuoi usarlo lo stesso?"
 
-#: bal/gui/qt/window.py:2020 bal/gui/qt/window.py:2066
+#: bal/gui/qt/window.py:2025 bal/gui/qt/window.py:2071
 msgid "Heir address"
 msgstr "Indirizzo dell'erede"
 
-#: bal/gui/qt/window.py:2062
+#: bal/gui/qt/window.py:2067
 #, python-brace-format
 msgid "These heirs of the file are paid at an address of this same wallet: {}. On the delivery date their bitcoin would stay in this wallet instead of going to them. It is usually a mistake. Import the file anyway?"
 msgstr "Questi eredi del file sono pagati a un indirizzo di questo stesso portafoglio: {}. Alla consegna i loro bitcoin resterebbero in questo portafoglio invece di andare a loro. Di solito è un errore. Importare lo stesso il file?"
 
-#: bal/gui/qt/window.py:2081
+#: bal/gui/qt/window.py:2086
 #, python-brace-format
 msgid "Not imported: {}. There is already a message in the will: only one is allowed."
 msgstr "Non importato: {}. C'è già un messaggio nel testamento: ne è permesso uno solo."
 
-#: bal/gui/qt/window.py:2089
+#: bal/gui/qt/window.py:2094
 msgid "heirs"
 msgstr "eredi"
 
-#: bal/gui/qt/window.py:2098
+#: bal/gui/qt/window.py:2103
 msgid "Nothing was imported."
 msgstr "Non è stato importato niente."
 
-#: bal/gui/qt/window.py:2308
+#: bal/gui/qt/window.py:2313
 msgid "Not now"
 msgstr "Non ora"
 
-#: bal/gui/qt/window.py:2530
+#: bal/gui/qt/window.py:2535
 #, python-brace-format
 msgid "In the inheritance process, the entire wallet will always be fully emptied. Your settings require an adjustment of the amounts.{}"
 msgstr "Nel processo di eredità il portafoglio viene sempre svuotato del tutto. Le tue impostazioni richiedono una correzione degli importi.{}"
 
-#: bal/gui/qt/window.py:2551
+#: bal/gui/qt/window.py:2556
 msgid "locktime is lower than threshold"
 msgstr "il locktime è precedente alla data della verifica se sei vivo"
 
-#: bal/gui/qt/window.py:2565
+#: bal/gui/qt/window.py:2570
 msgid " no backup transaction or willexecutor selected"
 msgstr " nessuna transazione senza Will-Executor attiva o nessun Will-Executor selezionato"
 
-#: bal/gui/qt/window.py:2607
+#: bal/gui/qt/window.py:2612
 msgid "Please sign and broadcast the invalidation transaction now, then press 'Prepare' again."
 msgstr "Firma e trasmetti ora la transazione di invalidazione, poi premi di nuovo 'Prepara'."
 
-#: bal/gui/qt/window.py:2613
+#: bal/gui/qt/window.py:2618
 msgid ""
 "This inheritance was already signed/sent to will-executors and you are postponing it.\n"
 "\n"
@@ -5335,11 +5346,11 @@ msgstr ""
 "\n"
 "Firma e trasmetti ora la transazione di invalidazione, poi premi di nuovo 'Prepara' per creare la nuova eredità (posticipata)."
 
-#: bal/gui/qt/window.py:2697
+#: bal/gui/qt/window.py:2702
 msgid "Please, check your heirs, locktime and threshold!"
 msgstr "Controlla i tuoi eredi, il locktime e la data della verifica se sei vivo!"
 
-#: bal/gui/qt/window.py:2724
+#: bal/gui/qt/window.py:2729
 msgid ""
 "Your will has been rebuilt and now needs to be signed again.\n"
 "\n"
@@ -5351,7 +5362,7 @@ msgstr ""
 "Prossimo passo (manuale):\n"
 "  1. Premi 'Firma' per firmare la nuova transazione."
 
-#: bal/gui/qt/window.py:2731
+#: bal/gui/qt/window.py:2736
 msgid ""
 "Your will has been rebuilt and now needs to be signed and re-sent to the will-executors.\n"
 "\n"
@@ -5365,120 +5376,120 @@ msgstr ""
 "  1. Premi 'Firma' per firmare la nuova transazione.\n"
 "  2. Premi 'Invia' per inviarla ai Will-Executor."
 
-#: bal/gui/qt/window.py:2768
+#: bal/gui/qt/window.py:2773
 msgid "Electrum was unable to deserialize the transaction:"
 msgstr "Electrum non ha potuto deserializzare la transazione:"
 
-#: bal/gui/qt/window.py:2782
+#: bal/gui/qt/window.py:2787
 msgid "no tx"
 msgstr "nessuna transazione"
 
-#: bal/gui/qt/window.py:2807
+#: bal/gui/qt/window.py:2812
 msgid "Please sign and broadcast this transaction to invalidate current will"
 msgstr "Firma e trasmetti questa transazione per invalidare il testamento attuale"
 
-#: bal/gui/qt/window.py:2814
+#: bal/gui/qt/window.py:2819
 msgid "No transactions to invalidate"
 msgstr "Nessuna transazione da invalidare"
 
-#: bal/gui/qt/window.py:2822
+#: bal/gui/qt/window.py:2827
 msgid "Calculating Transactions"
 msgstr "Calcolo delle transazioni"
 
-#: bal/gui/qt/window.py:2851
+#: bal/gui/qt/window.py:2856
 #, python-brace-format
 msgid "signed: {}"
 msgstr "firmate: {}"
 
-#: bal/gui/qt/window.py:2853
+#: bal/gui/qt/window.py:2858
 #, python-brace-format
 msgid "signing: {}"
 msgstr "in firma: {}"
 
-#: bal/gui/qt/window.py:3442
+#: bal/gui/qt/window.py:3447
 msgid "Some transaction was not broadcasted"
 msgstr "Alcune transazioni non sono state trasmesse"
 
-#: bal/gui/qt/window.py:3450
+#: bal/gui/qt/window.py:3455
 msgid "All transactions are broadcasted to respective Will-Executors"
 msgstr "Tutte le transazioni sono state trasmesse ai rispettivi Will-Executor"
 
-#: bal/gui/qt/window.py:3469
+#: bal/gui/qt/window.py:3474
 msgid "Selecting Will-Executors"
 msgstr "Selezione dei Will-Executor"
 
-#: bal/gui/qt/window.py:3516
+#: bal/gui/qt/window.py:3521
 msgid "excluded: fee above the maximum"
 msgstr "escluso: commissione oltre il massimo"
 
-#: bal/gui/qt/window.py:3518
+#: bal/gui/qt/window.py:3523
 msgid "excluded: not a valid will-executor"
 msgstr "escluso: will-executor non valido"
 
-#: bal/gui/qt/window.py:3522
+#: bal/gui/qt/window.py:3527
 msgid "checking..."
 msgstr "controllo in corso..."
 
-#: bal/gui/qt/window.py:3524
+#: bal/gui/qt/window.py:3529
 msgid "no answer in time"
 msgstr "nessuna risposta in tempo"
 
-#: bal/gui/qt/window.py:3529
+#: bal/gui/qt/window.py:3534
 msgid "Broadcasting Transactions to Will-Executors:"
 msgstr "Trasmissione del testamento ai Will-Executor:"
 
-#: bal/gui/qt/window.py:3553
+#: bal/gui/qt/window.py:3558
 #, python-brace-format
 msgid "checking {} - {} : {}"
 msgstr "controllo {} - {} : {}"
 
-#: bal/gui/qt/window.py:3561
+#: bal/gui/qt/window.py:3566
 #, python-brace-format
 msgid "checked {} - {} : {}"
 msgstr "controllato {} - {} : {}"
 
-#: bal/gui/qt/window.py:3731
+#: bal/gui/qt/window.py:3736
 #, python-brace-format
 msgid "Merge done: {} transaction(s) signed, {} still to sign."
 msgstr "Unione fatta: {} transazioni firmate, {} ancora da firmare."
 
-#: bal/gui/qt/window.py:3736
+#: bal/gui/qt/window.py:3741
 #, python-brace-format
 msgid "{} transaction(s) have only {} of {} signatures: another signer must sign them."
 msgstr "{} transazioni hanno solo {} firme su {}: un altro firmatario deve firmarle."
 
-#: bal/gui/qt/window.py:3747 bal/gui/qt/window.py:3801
-#: bal/gui/qt/window.py:3825
+#: bal/gui/qt/window.py:3752 bal/gui/qt/window.py:3806
+#: bal/gui/qt/window.py:3830
 #, python-brace-format
 msgid "Invalid will file: {}"
 msgstr "File del testamento non valido: {}"
 
-#: bal/gui/qt/window.py:3770
+#: bal/gui/qt/window.py:3775
 msgid "Open will file"
 msgstr "Apri il file del testamento"
 
-#: bal/gui/qt/window.py:3833
+#: bal/gui/qt/window.py:3838
 msgid "will"
 msgstr "testamento"
 
-#: bal/gui/qt/window.py:3893
+#: bal/gui/qt/window.py:3898
 msgid "Checking transactions"
 msgstr "Controllo delle transazioni"
 
-#: bal/gui/qt/window.py:3934
+#: bal/gui/qt/window.py:3939
 #, python-brace-format
 msgid "{} selected transaction(s) not sent yet: nothing to verify."
 msgstr "{} transazioni selezionate non ancora inviate: niente da verificare."
 
-#: bal/gui/qt/window.py:3937
+#: bal/gui/qt/window.py:3942
 msgid "Nothing to verify."
 msgstr "Niente da verificare."
 
-#: bal/gui/qt/window.py:3954
+#: bal/gui/qt/window.py:3959
 msgid "Check Transaction"
 msgstr "Controlla la transazione"
 
-#: bal/gui/qt/window.py:4068
+#: bal/gui/qt/window.py:4073
 msgid ""
 "Could not download the will-executors list.\n"
 "\n"
@@ -5488,7 +5499,7 @@ msgstr ""
 "\n"
 "Di solito la causa è la connessione a internet o un firewall, non il plugin. Controlla la connessione (spesso una VPN aiuta) e riprova."
 
-#: bal/gui/qt/window.py:4078
+#: bal/gui/qt/window.py:4083
 msgid ""
 "Could not download the will-executors list over Tor.\n"
 "\n"
@@ -5498,11 +5509,11 @@ msgstr ""
 "\n"
 "Electrum è connesso tramite Tor e la connessione sta impiegando troppo tempo. La tua connessione Tor potrebbe essere lenta. Riprova, oppure usa una VPN (o disattiva Tor per un momento) per una connessione più veloce."
 
-#: bal/gui/qt/window.py:4088
+#: bal/gui/qt/window.py:4093
 msgid "Downloading will-executors list..."
 msgstr "Download dell'elenco dei Will-Executor..."
 
-#: bal/gui/qt/window.py:4150
+#: bal/gui/qt/window.py:4155
 #, python-brace-format
 msgid ""
 "No active will-executor servers found for the {chain} network.\n"
@@ -5513,7 +5524,7 @@ msgstr ""
 "\n"
 "Il server welist {url} ha risposto, ma non ha restituito Will-Executor per questa rete."
 
-#: bal/gui/qt/window.py:4158
+#: bal/gui/qt/window.py:4163
 #, python-brace-format
 msgid ""
 "Could not reach the configured welist server.\n"
@@ -5530,20 +5541,20 @@ msgstr ""
 "\n"
 "Controlla l'URL del server welist nelle impostazioni del plugin."
 
-#: bal/gui/qt/window.py:4168
+#: bal/gui/qt/window.py:4173
 #, python-brace-format
 msgid "No active will-executor found for the {chain} network."
 msgstr "Nessun Will-Executor attivo trovato per la rete {chain}."
 
-#: bal/gui/qt/window.py:4277
+#: bal/gui/qt/window.py:4282
 msgid "Ping Will-Executors:"
 msgstr "Ping ai Will-Executor:"
 
-#: bal/gui/qt/window.py:4291
+#: bal/gui/qt/window.py:4296
 msgid "waiting..."
 msgstr "in attesa..."
 
-#: bal/gui/qt/window.py:4337
+#: bal/gui/qt/window.py:4342
 msgid "Ping Will-Executors"
 msgstr "Ping ai Will-Executor"
 

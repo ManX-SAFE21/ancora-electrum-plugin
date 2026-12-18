@@ -194,8 +194,8 @@ def merge_will(host, imported):
     if compat.missing():
         # #237: "Plugin stopped": the merge does not pass through
         # check_holds, and it saves the will.
-        trace.add(trace.ERROR, _(compat.STOPPED))
-        raise MergeRefusedError(_(compat.STOPPED))
+        trace.add(trace.ERROR, compat.stopped_text())
+        raise MergeRefusedError(compat.stopped_text())
     # Here, not at the top: offline_sign imports sign, which imports this module.
     from . import offline_sign
 

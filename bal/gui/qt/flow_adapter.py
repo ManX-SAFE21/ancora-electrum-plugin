@@ -60,8 +60,6 @@ REST_CANCELLED = N_(
     "deliveries\" (Tools in the Will tab, ADVANCED mode), then choose a new "
     "date and press 'Check your will'."
 )
-#: #237: "Plugin stopped" (``bal.core.compat.STOPPED``).
-ELECTRUM_INCOMPATIBLE = compat.STOPPED
 
 
 class DialogFlowUI:
@@ -192,7 +190,7 @@ class DialogFlowUI:
             d.msg_edit_row(d.msg_alert(_(REST_CANCELLED).format(data["executed"])))
         elif code == "electrum_incompatible":
             # #237: nothing was built, signed or sent: a red row.
-            d.msg_edit_row(d.msg_error(_(ELECTRUM_INCOMPATIBLE)))
+            d.msg_edit_row(d.msg_error(compat.stopped_text()))
         else:
             raise ValueError(f"unknown note {code!r}")
 
