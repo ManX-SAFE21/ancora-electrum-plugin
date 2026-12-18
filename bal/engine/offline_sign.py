@@ -667,7 +667,7 @@ def sign_file(wallet, items, password, on_progress=None):
     """
     if compat.missing():
         result = SignResult()
-        result.error = _(compat.STOPPED)
+        result.error = compat.stopped_text()
         return result, signing_outcome(items)
     problems = payment_problems(wallet, items)
     if problems:

@@ -19,26 +19,58 @@ as missing.
 
 import functools
 import importlib
+import importlib.resources
 import inspect
+import json
+import re
 
 from electrum.logging import get_logger
 
-from ..i18n import N_
+from ..i18n import N_, _
+from .brand import NAME
 
 _logger = get_logger(__name__)
 
 #: "Plugin stopped" (#237): the one text of the hold, shown by the Check,
 #: Prepare, the Sign / Broadcast / Invalidate commands, the offline signing,
-#: the merge of a signed file and the red box of the Will tab.
+#: the merge of a signed file and the red box of the Will tab. The name
+#: goes in through ``{}`` (never translated, see ``bal.core.brand``): show
+#: it with :func:`stopped_text`.
 STOPPED = N_(
     "Plugin stopped: this version of Electrum is not compatible with "
-    "Àncòra. Update Àncòra. Nothing is signed or sent."
+    "{}. Update {}. Nothing is signed or sent."
 )
 #: The small line under :data:`STOPPED` in the red box.
 STOPPED_DETAIL = N_(
     "The will already sent to the will-executors does not change. You can "
     "still look at the heirs, the will and its history."
 )
+
+#: "Newer Electrum" (#236): the orange box of the Will tab when this
+#: Electrum is newer (major.minor) than the newest one the plugin was tested
+#: on. Owner's own words (2026-12-17). It warns only: nothing is stopped.
+NEWER = N_(
+    "This version of Electrum is newer than the ones tested with {}. "
+    "Before signing or sending, check whether there is an update of {}."
+)
+#: The small line under :data:`NEWER`: running Electrum, plugin name,
+#: plugin version, tested Electrum (major.minor).
+NEWER_DETAIL = N_("Electrum {} — {} {} tested up to Electrum {} · safe21.io")
+
+
+def stopped_text():
+    """:data:`STOPPED` translated, with the plugin name."""
+    return _(STOPPED).format(NAME, NAME)
+
+
+def newer_text():
+    """:data:`NEWER` translated, with the plugin name."""
+    return _(NEWER).format(NAME, NAME)
+
+
+def newer_text_english():
+    """:data:`NEWER` in English, for the CLI (which stays English)."""
+    return NEWER.format(NAME, NAME)
 
 #: The Electrum names the plugin needs, with the keyword arguments it passes
 #: to them. Listed from the plugin's calls on the paths that build, sign,
@@ -252,6 +284,92 @@ def missing():
     if lost:
         _logger.error("this Electrum lacks what the plugin needs: " + "; ".join(lost))
     return tuple(lost)
+
+
+def _manifest():
+    """``bal/manifest.json`` as a dict, ``{}`` if unreadable (never raises).
+
+    Read with ``importlib.resources``: the plugin runs from a zip.
+    """
+    try:
+        package = __package__.rpartition(".")[0] if __package__ else "bal"
+        text = (importlib.resources.files(package)
+                .joinpath("manifest.json").read_text(encoding="utf-8"))
+        data = json.loads(text)
+        return data if isinstance(data, dict) else {}
+    except Exception as e:
+        _logger.warning(f"manifest.json not read: {e!r}")
+        return {}
+
+
+def tested_electrum_version():
+    """The newest Electrum the plugin was tested on (``tested_electrum_version``
+    in the manifest), or ``""`` when missing."""
+    value = _manifest().get("tested_electrum_version")
+    return value if isinstance(value, str) else ""
+
+
+def plugin_version():
+    """The plugin version from the manifest, or ``"?"``."""
+    value = _manifest().get("version")
+    return value if isinstance(value, str) else "?"
+
+
+def major_minor(version):
+    """``(major, minor)`` of a version text (``"4.10.0b1"`` -> ``(4, 10)``),
+    or ``None`` when it does not start with two numbers."""
+    match = re.match(r"\s*(\d+)\.(\d+)", version or "")
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2))
+
+
+def is_newer(version, tested):
+    """True when *version* is newer than *tested* in major.minor.
+
+    Only the first two numbers count (owner, 2026-12-17): a bug-fix release
+    such as 4.9.1 after a test on 4.9.0 does not warn, 4.10 and 5.0 do.
+    Unreadable versions never warn: the stop of #237 covers what really
+    broke, this box is only a reminder.
+    """
+    running, known = major_minor(version), major_minor(tested)
+    if running is None or known is None:
+        return False
+    return running > known
+
+
+@functools.lru_cache(maxsize=1)
+def newer():
+    """True when this Electrum is newer than the tested one (#236).
+
+    Computed once and logged once (also for the CLI, which has no box).
+    Never raises.
+    """
+    try:
+        version, tested = electrum_version(), tested_electrum_version()
+        result = is_newer(version, tested)
+    except Exception as e:
+        _logger.warning(f"newer Electrum check failed: {e!r}")
+        return False
+    if result:
+        _logger.warning(
+            f"Electrum {version} is newer than the newest tested with the "
+            f"plugin ({tested}): check for an update of the plugin")
+    return result
+
+
+def newer_detail():
+    """The values of :data:`NEWER_DETAIL` but the name: running Electrum,
+    plugin version, tested Electrum as major.minor."""
+    known = major_minor(tested_electrum_version())
+    tested = "{}.{}".format(*known) if known else "?"
+    return electrum_version(), plugin_version(), tested
+
+
+def newer_detail_text():
+    """:data:`NEWER_DETAIL` translated and filled in."""
+    version, plugin, tested = newer_detail()
+    return _(NEWER_DETAIL).format(version, NAME, plugin, tested)
 
 
 def electrum_version():

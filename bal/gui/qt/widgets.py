@@ -2613,6 +2613,9 @@ def what_changes_box(rows, title=None, footer=None):
 class CompatBanner(QFrame):
     """The box above everything in the Will tab about Electrum itself (#237).
 
+    ``"newer"`` (#236): orange, this Electrum is newer than the tested one;
+    it only warns.
+
     ``"stopped"``: red, "Plugin stopped" (this Electrum lacks something the
     plugin needs, :func:`bal.core.compat.missing`). A full colour background
     with white text, larger than the summary box under it (owner,
@@ -2624,6 +2627,9 @@ class CompatBanner(QFrame):
     # kind -> (background, border, sign drawn in the icon)
     _STYLES = {
         "stopped": ("#C62828", "#8E1B1B", "!"),
+        # #236: newer Electrum than tested, a warning only (preview approved
+        # by the owner 2026-12-17).
+        "newer": ("#E8730C", "#B35600", "!"),
     }
 
     # Side of the round icon, in pixels (owner-approved preview: 36px).

@@ -15158,3 +15158,58 @@ missing it stops everything that builds, signs or sends, and says so in a large 
   "nothing changed", no errors in the logs; with the real `missing()` no box.
 
 **Outcome:** DONE
+
+## 236. Orange box on an Electrum newer than tested
+
+**Date:** 2026-12-18
+
+**Goal (owner request, 2026-12-17):** say clearly when Electrum is newer than the versions
+the plugin was tested on, before the owner signs or sends. #237 stops the plugin when
+something it needs is missing; this box covers the newer Electrum that still has
+everything but was never tested. It warns only, nothing is stopped.
+
+**What changed:**
+
+- `bal/manifest.json`: new `tested_electrum_version` (`4.9.0`), to update with every
+  release tested on a newer Electrum.
+- `bal/core/compat.py`: `major_minor()`, `is_newer()` (only the first two numbers count:
+  4.9.1 after a test on 4.9.0 does not warn, 4.10 and 5.0 do; unreadable versions never
+  warn), `tested_electrum_version()`, `plugin_version()` (read from the manifest with
+  `importlib.resources`), `newer()` (once, logged once) and the texts `NEWER`,
+  `NEWER_DETAIL` (owner's own words).
+- `bal/gui/qt/widgets.py`: `CompatBanner` kind `"newer"`, orange `#E8730C` with border
+  `#B35600`, same size as the red box; `bal/gui/qt/window.py`: the orange box when
+  Electrum is newer, the red "Plugin stopped" box wins when both apply.
+- `bal/core/plugin_base.py`: the plugin logs the warning once at start (the CLI and daemon
+  users have no box).
+- CLI (`bal/cli/commands.py`): `bal_will_status`, `bal_will_check` and `bal_will_prepare`
+  add an `electrum_warning` field when Electrum is newer. A field, not a line before the
+  answer, so programs that read the JSON keep working (owner, 2026-12-17).
+- Fix of #237 (owner OK to do it here, 2026-12-18): the plugin name was written inside the
+  translatable texts, against the rule of `bal/core/brand.py`, and
+  `tests/test_brand.py::test_the_name_is_never_translated` failed on `main` after #237
+  (the whole suite of #237 ran before the catalogs were updated, and the tests run after
+  the update did not include `test_brand.py`). The texts now take the name through `{}`:
+  `compat.stopped_text()`, `newer_text()`, `newer_detail_text()` and
+  `newer_text_english()` (CLI) fill it in; the constant `ELECTRUM_INCOMPATIBLE` of
+  `flow_adapter.py` is gone. What the owner reads does not change.
+- Translations: Italian (owner's words) and Spanish.
+- Tests: new `tests/test_electrum_newer.py` (46): the version comparisons, the manifest,
+  `newer()` with its single log line, the orange box, red over orange, the CLI field on
+  the three commands and not on others. `test_plugin_stopped.py` and
+  `test_gui_flow_adapter.py` use the new text functions.
+
+**Verified:**
+
+- `ruff check bal/ tests/`: clean.
+- The new tests, `test_brand.py`, the #237 tests, the translation, manifest, version and
+  CLI tests: 446 passed on Electrum 4.8.3 and on 4.9.0 (1 min 30 s each).
+- Whole suite, Electrum 4.9.0: 3468 passed, 0 failed (2 h 14 min).
+- Test ZIP `ancora_0.8.1-TEST-236-electrum-piu-nuovo.zip` loads through `zipimport` on
+  4.8.3 and 4.9.0.
+- Real Electrum 4.9.0 offscreen (a copy that believes it is 4.10.0, outside the
+  repository): the orange box in Italian in the light and dark theme, with and without a
+  will; a copy with `missing()` forced shows the red box with the name filled in; no
+  errors in the logs.
+
+**Outcome:** DONE

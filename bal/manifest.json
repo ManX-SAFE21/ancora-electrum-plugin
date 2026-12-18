@@ -6,6 +6,7 @@
     "author": "Safe21 (based on Bitcoin After Life by Svatantrya)",
     "licence": "MIT",
     "min_electrum_version": "4.8.3",
+    "tested_electrum_version": "4.9.0",
     "available_for": [
         "qt",
         "cmdline"
