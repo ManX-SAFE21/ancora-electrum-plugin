@@ -22,9 +22,11 @@ this document is updated to mark them as supported.
 ## Electrum version compatibility
 
 Àncòra runs on **Electrum 4.8.3 or later**. The plugin's manifest says so, so
-an older Electrum does not load it. Tested up to Electrum 4.8.4 (whole test
-suite, 3353 tests, on 4.8.4 on 2026-11-09). A newer Electrum is not blocked, but
-it is not covered until it has been tested.
+an older Electrum does not load it. Tested up to Electrum 4.9.0 (whole test
+suite, 3468 tests, on 4.9.0 on 2026-12-18, and on 4.8.3). A newer Electrum is not
+blocked: the Will tab shows an orange box (major.minor newer than
+`tested_electrum_version` in the manifest). An Electrum that lacks a name the
+plugin needs stops the plugin ("Plugin stopped", red box, CHANGELOG #237).
 See [`README.md`](README.md).
 
 ## QR wire-format compatibility

@@ -15213,3 +15213,34 @@ everything but was never tested. It warns only, nothing is stopped.
   errors in the logs.
 
 **Outcome:** DONE
+
+## 238. Version 0.8.2
+
+**Date:** 2026-12-18
+
+**Goal:** release steps #235-#237 as version 0.8.2: Àncòra works on Electrum 4.9.0
+(released 2026-12-15). Release 0.8.1 on Electrum 4.9.0 runs but is silently wrong (end-to-end
+test of 2026-12-17: 19 of 29 checks failed): after delivery 1 of a Multiverso the Check builds
+and sends 12 conflicting copies; good signatures look invalid; the second signer of a
+multisig cannot sign; the invalidation window does not open; the fee shows "?". Users on
+Electrum 4.9.0 must update.
+
+**What changed:**
+
+- `bal/manifest.json`: `"version": "0.8.2"` (was 0.8.1; steps #235, #236 and #237 since 0.8.1).
+- `README.md` and `COMPATIBILITY.md`: tested up to Electrum 4.9.0; the orange box (Electrum
+  newer than tested) and the red "Plugin stopped" box are described.
+
+**For the release notes (What is new):** Àncòra now works on Electrum 4.9.0. If you use
+Electrum 4.9.0, update now: version 0.8.1 there can send conflicting copies of a Multiverso
+will and reject good signatures. When Electrum is newer than the tested one, an orange box
+says so in the Will tab. When Electrum is not compatible, a red "Plugin stopped" box appears
+and nothing is signed or sent. The minimum Electrum is still 4.8.3.
+
+**Verified:**
+
+- Whole suite on Electrum 4.9.0: 3468 passed, 0 failed (2026-12-18; code identical to this
+  step except the version number).
+- The release script runs the whole suite in both orders on Electrum 4.8.3 before the tag.
+
+**Outcome:** DONE (after the release script)

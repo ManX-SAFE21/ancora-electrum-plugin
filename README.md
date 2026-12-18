@@ -71,9 +71,13 @@ tests/                   smoke + external-zip regression tests
 ## Requirements
 
 - **Electrum 4.8.3 or later** (the manifest says so: an older Electrum does
-  not load the plugin). Tested up to Electrum 4.8.4. From 4.8.3 Electrum updates a plugin ZIP in place;
+  not load the plugin). Tested up to Electrum 4.9.0. From 4.8.3 Electrum updates a plugin ZIP in place;
   before, adding a newer ZIP with another file name left two copies of the
   plugin and loading failed.
+  On an Electrum newer than the tested one (the first two numbers, e.g. 4.10) an
+  orange box at the top of the Will tab says so (it only warns). If Electrum lacks
+  something the plugin needs, a red "Plugin stopped" box appears and nothing is
+  built, signed or sent (CHANGELOG #236, #237).
 - **PyQt6** (bundled with the Electrum desktop GUI).
 
 ## Wallet compatibility
