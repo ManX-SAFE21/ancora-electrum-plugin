@@ -271,7 +271,25 @@ def _transactions(host, heirs):
     (``Will.same_payments``): nothing to sign or send for it. When the
     copy changes anyway (heirs, fee rate, new coins), it is built again
     with the will-executor's new data.
+
+    When an older will still held by the will-executors could replace the
+    one built (an heir was removed), it is built again with the fee that
+    prevents it (``Will.extra_fee_needed``).
     """
+    txs = _transactions_paying(host, heirs, 0)
+    if not txs:
+        return txs
+    extra = Will.extra_fee_needed(
+        txs, host.willitems, host.wallet, float(host.will_settings["baltx_fees"])
+    )
+    if extra > 0:
+        _logger.info(f"an older will pays more: {extra} sat/vB more on the new one")
+        txs = _transactions_paying(host, heirs, extra)
+    return txs
+
+
+def _transactions_paying(host, heirs, extra_fee):
+    """One build of :func:`_transactions`, ``extra_fee`` sat/vB over the setting."""
     utxos = context.available_utxos(host)
 
     def build(pinned):
@@ -283,6 +301,7 @@ def _transactions(host, heirs):
             utxos,
             host.date_to_check,
             pinned=pinned,
+            extra_fee=extra_fee,
         )
 
     pinned = Will.received_terms(host.willitems, host.willexecutors)

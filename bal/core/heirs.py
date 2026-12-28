@@ -952,9 +952,15 @@ class Heirs(dict, Logger):
 
     def buildTransactions(
         self, bal_plugin, wallet, tx_fees=None, utxos=None, from_locktime=0,
-        pinned=None,
+        pinned=None, extra_fee=0,
     ):
         """Build the inheritance transactions, one set per will-executor.
+
+        ``extra_fee``: sat/vB paid over ``tx_fees`` so that an older will
+        still held by the will-executors cannot replace this one
+        (:meth:`bal.core.will.Will.extra_fee_needed`). The item keeps
+        ``tx_fees`` as its rate: it is the owner's setting, compared by the
+        Check.
 
         ``pinned`` (#141): ``{url: {"address": ..., "base_fee": ...}}``,
         the payment data to use for those will-executors instead of the
@@ -1112,7 +1118,7 @@ class Heirs(dict, Logger):
                     total_in = 0
                     for txid, tx in txs.items():
                         tx.willexecutor = willexecutor
-                        fee = Util.real_tx_size(tx, wallet) * tx_fees
+                        fee = Util.real_tx_size(tx, wallet) * (tx_fees + extra_fee)
                         txs[txid].tx_fees = tx_fees
                         total_fees += fee
                         total_fees_real += tx.get_fee()
@@ -1154,14 +1160,15 @@ class Heirs(dict, Logger):
 
     def get_transactions(
         self, bal_plugin, wallet, tx_fees, utxos=None, from_locktime=0,
-        pinned=None,
+        pinned=None, extra_fee=0,
     ):
         """The transactions of the will, with those for the coins left over.
 
-        ``pinned``: see :meth:`buildTransactions` (#141).
+        ``pinned`` (#141) and ``extra_fee``: see :meth:`buildTransactions`.
         """
         txs = self.buildTransactions(
-            bal_plugin, wallet, tx_fees, utxos, from_locktime, pinned=pinned
+            bal_plugin, wallet, tx_fees, utxos, from_locktime, pinned=pinned,
+            extra_fee=extra_fee,
         )
         if txs:
             temp_txs = {}
@@ -1175,6 +1182,7 @@ class Heirs(dict, Logger):
                             txs[txid].available_utxos,
                             txs[txid].locktime,
                             pinned=pinned,
+                            extra_fee=extra_fee,
                         )
                     )
             txs.update(temp_txs)

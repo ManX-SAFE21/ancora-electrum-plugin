@@ -81,6 +81,10 @@ class _Tx:
         self.tx_fees = 20
         self.heirs = {"alice": [VALID_ADDRESS, "100%", DELIVERY]}
 
+    def inputs(self):
+        """No coins: no old will to stay above (#239)."""
+        return []
+
 
 @pytest.fixture
 def core():
