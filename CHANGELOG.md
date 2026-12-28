@@ -15301,3 +15301,36 @@ the code of 0.8.2, 14 of them fail.
   earlier, sent and verified 2 of 2. The next Check had nothing to sign or send.
 
 **Outcome:** DONE
+
+## 240. Version 0.8.3
+
+**Date:** 2026-12-28
+
+**Goal:** release step #239 as version 0.8.3, without waiting for other work (owner): in 0.8.2 an
+old will still held by the will-executors could replace the new one and pay an heir who had
+been removed.
+
+**What changed:**
+
+- `bal/manifest.json`: `"version": "0.8.3"` (was 0.8.2; step #239 since 0.8.2). The Electrum
+  versions do not change: at least 4.8.3, tested up to 4.9.0.
+
+**For the release notes (What is new):** Security update, recommended to everyone. When you
+removed an heir, the old will stayed with the will-executors and in some cases it could replace
+the new one and pay the removed heir. This can no longer happen: when it is needed, the new will
+pays a slightly higher fee. Did you already remove an heir with an earlier version? Updating is
+not enough: you are safe after a renewal, an invalidation, or a confirmed payment that spends the
+bitcoin of the will.
+
+**Verified:**
+
+- The checks of #239 (regtest, testnet4, whole suite on Electrum 4.8.3 and 4.9.0): the code is
+  the same, only the version number changes.
+- `ruff check bal/ tests/`: clean.
+- Whole suite on this version, 3484 passed, 0 failed, four times: Electrum 4.8.3 and 4.9.0,
+  files in the normal and in the reverse order (in 12 blocks per run, 12 minutes in all).
+- Regtest cases of #239 again: the old copy never won, 0 of 225. The ZIP is reproducible and
+  loads on both Electrum versions.
+- The release script runs the whole suite in both orders on Electrum 4.8.3 before the tag.
+
+**Outcome:** DONE (after the release script)
