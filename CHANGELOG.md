@@ -15244,3 +15244,60 @@ and nothing is signed or sent. The minimum Electrum is still 4.8.3.
 - The release script runs the whole suite in both orders on Electrum 4.8.3 before the tag.
 
 **Outcome:** DONE (after the release script)
+
+## 239. An old will can no longer replace the new one
+
+**Date:** 2026-12-28
+
+**Goal (owner, urgent):** the will-executors keep every copy they received. When an heir is
+removed the new will is smaller, so at the same rate it pays less in total. If it was still
+unconfirmed on the old one's date (one day later), the old copy was sent too and could
+replace it (BIP125: more in total and more per vB; a signature one byte shorter was enough),
+paying the heir who had been removed.
+
+**Reproduced first** on release 0.8.2, with a real Bitcoin Core 32.1 (regtest) and wills
+built, signed and sent by the plugin: the old copy won 14 times out of 175 with one delivery
+(2, 10, 50 and 100 sat/vB) and with a 2-of-3 multisig, and 5 out of 150 with three deliveries.
+
+**What changed:**
+
+- `bal/core/will.py`: new `Will.extra_fee_needed`. The new will is compared with every old one
+  that can still be executed; when an old one has other heirs or shares, spends a same coin
+  and pays more in total, the new will is built again at a rate above it, normally 1 sat/vB
+  more. The fee in the settings does not change, and nothing is added for funds received, an
+  heir added or new shares.
+- Several deliveries: the heirs of the whole chain are compared, so an heir removed only from
+  a later delivery is seen too. Only the new first delivery is compared: once it is mined, the
+  old later deliveries can never be.
+- An heir removed and a lower rate chosen together: the new will stays above the old, higher
+  rate (100 to 10 sat/vB: it pays 101), or the old one would win.
+- `bal/core/heirs.py`: `extra_fee` in `buildTransactions` and `get_transactions`.
+  `bal/engine/build.py`: `_transactions` builds again with it. The Check, the wizard, the
+  automatic rebuild and the command line all build there.
+
+**For the release notes:** if you removed an heir with an earlier version, the old will is
+still held by the will-executors. You are safe after a renewal, an invalidation, or a
+confirmed payment that spends the coins of the will.
+
+**Tests:** new `tests/test_old_will_cannot_replace.py` (16): one delivery with and without a
+password, command line, several deliveries, multisig, 2/10/50/100 sat/vB, two removals in a
+row, a lower rate, the backup copy, no extra when it is not needed, second Check clean. On
+the code of 0.8.2, 14 of them fail.
+
+**Verified:**
+
+- `ruff check bal/ tests/`: clean.
+- Same regtest cases with the fix: the old copy never won, 0 of 225 (Bitcoin Core 32.1).
+- Whole suite, 3484 tests, on Electrum 4.8.3 and on 4.9.0: no failure left. Run one process per
+  file, six at a time (3 minutes instead of 2 hours). `test_cli_commands_registered.py` needs
+  the commands registered by an earlier file: 5 tests fail when it runs alone, before this
+  step too, and pass after `test_cli_command_layer.py`. The release script runs the suite in
+  one process, in both orders.
+- Tests updated: golden `check/heir_removed` (the heir gets 141 sat less: 1 sat/vB on 141 vB)
+  and the fake transaction of `test_engine_build.py` (it had no inputs).
+- Test ZIP `ancora_0.8.2-TEST-239-busta-vecchia.zip` loads on Electrum 4.8.3 and 4.9.0.
+- Owner's test on testnet4, Electrum 4.9.0, two will-executors (2026-12-28): three heirs,
+  611 vB, fee 30550 sat (50 sat/vB); one removed, 580 vB, fee 29580 sat (51 sat/vB), one day
+  earlier, sent and verified 2 of 2. The next Check had nothing to sign or send.
+
+**Outcome:** DONE
